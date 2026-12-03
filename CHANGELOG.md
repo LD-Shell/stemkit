@@ -9,14 +9,29 @@ earlier version are worth re-checking.
 
 Tables as a spreadsheet or a program writes them are read by every data tool:
 decimal commas, columns set apart by spaces, no header row, text that is not
-UTF-8. A file a page cannot read is refused instead of shown as text. Also
-documentation and test tooling after v0.6.0.
+UTF-8. A file a page cannot read is refused instead of shown as text. The
+three pages that were not research tools are gone, and the tool pages are
+shorter. Also documentation and test tooling after v0.6.0.
 
 ### Added
 
 - **`ARCHITECTURE.md`.** What a page does, how a figure is built, how the core
   gets its libraries, every module with what it imports, the generated files,
   and where each kind of change goes.
+
+### Removed
+
+- **Focus & Flow.** The Ambient Pomodoro, the Decision Matrix and the Kinetic
+  Sandbox, with their scripts, styles, sounds and tests, the Focus link in the
+  header and the column in every footer. They were not research tools.
+
+### Changed
+
+- **Shorter tool pages.** The step-by-step how-to cards are gone, since each
+  tool's video shows the same steps; the video stays where they were. How a
+  tool computes its numbers is folded away under one heading, the references
+  stay in view, and the frequently asked questions keep the ones on privacy
+  and on how far the results can be trusted.
 
 ### Fixed
 

@@ -192,45 +192,45 @@ describe('check-chrome', () => {
 
   test('a copied page that nothing lists fails, and so do the title and description it kept', () => {
     const dir = chromeSite();
-    fs.copyFileSync(path.join(dir, 'decision.html'), path.join(dir, 'decision-copy.html'));
+    fs.copyFileSync(path.join(dir, 'doi-fetcher.html'), path.join(dir, 'doi-fetcher-copy.html'));
     const r = run(dir, 'check-chrome.mjs');
     expect(r.status).toBe(1);
-    const said = about(r.out, 'decision-copy.html');
+    const said = about(r.out, 'doi-fetcher-copy.html');
     expect(said.some(l => /^is neither a tool in the js\/site\.js catalogue nor listed in NOT_TOOLS/.test(l))).toBe(true);
-    expect(said).toContain('has the same <title> as decision.html: "Decision Matrix Calculator | STEMKit"');
-    expect(said.some(l => l.startsWith('has the same meta description as decision.html'))).toBe(true);
+    expect(said).toContain('has the same <title> as doi-fetcher.html: "DOI to BibTeX | Citation Generator | STEMKit"');
+    expect(said.some(l => l.startsWith('has the same meta description as doi-fetcher.html'))).toBe(true);
   });
 
   test('a copied page added to the catalogue under a new name fails until its head is its own', () => {
     const dir = chromeSite();
-    fs.copyFileSync(path.join(dir, 'decision.html'), path.join(dir, 'choice-helper.html'));
+    fs.copyFileSync(path.join(dir, 'doi-fetcher.html'), path.join(dir, 'choice-helper.html'));
     const site = fs.readFileSync(path.join(dir, 'js/site.js'), 'utf8');
     const first = "{ id: 'plot-digitizer',";
     expect(site).toContain(first);
     write(dir, 'js/site.js', site.replace(first,
-      `{ id: 'choice-helper', name: 'Choice Helper', cat: 'focus', icon: 'fa-scale-balanced', desc: '', tags: '', next: [] },\n    ${first}`));
+      `{ id: 'choice-helper', name: 'Choice Helper', cat: 'pub', icon: 'fa-scale-balanced', desc: '', tags: '', next: [] },\n    ${first}`));
     const r = run(dir, 'check-chrome.mjs');
     expect(r.status).toBe(1);
     const said = about(r.out, 'choice-helper.html');
     expect(said).toEqual(expect.arrayContaining([
-      '<title> is "Decision Matrix Calculator | STEMKit", which does not name "Choice Helper"',
-      'JSON-LD WebApplication is named "STEMKit Decision Matrix", catalogue says "STEMKit Choice Helper"',
-      'JSON-LD WebApplication url is https://stemkit.net/decision.html, not https://stemkit.net/choice-helper.html',
-      'canonical link is https://stemkit.net/decision.html, not https://stemkit.net/choice-helper.html',
-      'og:url is https://stemkit.net/decision.html, not https://stemkit.net/choice-helper.html',
-      'twitter:url is https://stemkit.net/decision.html, not https://stemkit.net/choice-helper.html',
-      'has the same <title> as decision.html: "Decision Matrix Calculator | STEMKit"'
+      '<title> is "DOI to BibTeX | Citation Generator | STEMKit", which does not name "Choice Helper"',
+      'JSON-LD WebApplication is named "STEMKit DOI to BibTeX", catalogue says "STEMKit Choice Helper"',
+      'JSON-LD WebApplication url is https://stemkit.net/doi-fetcher.html, not https://stemkit.net/choice-helper.html',
+      'canonical link is https://stemkit.net/doi-fetcher.html, not https://stemkit.net/choice-helper.html',
+      'og:url is https://stemkit.net/doi-fetcher.html, not https://stemkit.net/choice-helper.html',
+      'twitter:url is https://stemkit.net/doi-fetcher.html, not https://stemkit.net/choice-helper.html',
+      'has the same <title> as doi-fetcher.html: "DOI to BibTeX | Citation Generator | STEMKit"'
     ]));
     expect(said.some(l => /neither a tool/.test(l))).toBe(false);
   });
 
   test('a tool in the catalogue with no page, and a listed page that is gone, are reported', () => {
     const dir = chromeSite();
-    fs.rmSync(path.join(dir, 'pomodoro.html'));
+    fs.rmSync(path.join(dir, 'latex-formatter.html'));
     fs.rmSync(path.join(dir, 'privacy.html'));
     const r = run(dir, 'check-chrome.mjs');
     expect(r.status).toBe(1);
-    expect(r.out).toMatch(/js\/site\.js: catalogue lists pomodoro, but there is no pomodoro\.html/);
+    expect(r.out).toMatch(/js\/site\.js: catalogue lists latex-formatter, but there is no latex-formatter\.html/);
     expect(r.out).toMatch(/tools\/check-chrome\.mjs: NOT_TOOLS lists privacy\.html, which does not exist/);
   });
 });

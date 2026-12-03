@@ -10,9 +10,9 @@
  *   1. every page applies the saved theme in <head>, before any stylesheet
  *   2. every page loads js/site.js and wires no theme or menu script of its own
  *   3. every page has a skip link to #main, and a <main id="main">
- *   4. the header is identical everywhere, apart from two sanctioned variants:
+ *   4. the header is identical everywhere, apart from one sanctioned variant:
  *      the full-width workspaces (plot builder, plot digitizer) widen the
- *      container, and the kinetic sandbox floats it over its canvas
+ *      container
  *   5. each tool in the js/site.js catalogue has a page whose only <h1> is its
  *      name, a home page card with that name in the right section, and a
  *      link with that name in the tool directory of every page's footer
@@ -51,7 +51,6 @@ const read = f => fs.readFileSync(path.join(ROOT, f), 'utf8');
 const text = html => html.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
 
 const WIDE = new Set(['plot-builder.html', 'plot-digitizer.html']);
-const OVERLAY = new Set(['sandbox.html']);
 const ORIGIN = 'https://stemkit.net';
 
 /**
@@ -81,7 +80,7 @@ if (coreVersion !== VERSION) fail('src/core/version.js', `STEMKIT_VERSION is ${c
 const site = read('js/site.js');
 const tools = [...site.matchAll(/\{\s*id:\s*'([^']+)',\s*name:\s*'([^']+)',\s*cat:\s*'([^']+)'/g)]
   .map(([, id, name, cat]) => ({ id, name, cat }));
-if (tools.length < 20) fail('js/site.js', `catalogue parse found only ${tools.length} tools`);
+if (tools.length < 18) fail('js/site.js', `catalogue parse found only ${tools.length} tools`);
 const byId = new Map(tools.map(t => [t.id, t]));
 for (const [, from, to] of site.matchAll(/\{\s*id:\s*'([^']+)'[\s\S]*?next:\s*\[([\s\S]*?)\]\s*\}/g)) {
   for (const [, id] of to.matchAll(/\['([^']+)'/g)) {
@@ -153,8 +152,8 @@ for (const page of pages) {
   const nav = navOf(html);
   if (!nav) { fail(page, 'no <nav>'); continue; }
   const labels = [...nav.matchAll(/data-stk-cat="[a-z]+">([^<]+)</g)].map(m => m[1]);
-  if (labels.join() !== 'Data,Compute,Writing,Focus,Data,Compute,Writing,Focus') fail(page, `header links read ${labels.join(', ')}`);
-  if (!OVERLAY.has(page) && normNav(html, page) !== reference) fail(page, 'header differs from stats-calculator.html');
+  if (labels.join() !== 'Data,Compute,Writing,Data,Compute,Writing') fail(page, `header links read ${labels.join(', ')}`);
+  if (normNav(html, page) !== reference) fail(page, 'header differs from stats-calculator.html');
 
   const h1s = [...html.matchAll(/<h1\b[^>]*>([\s\S]*?)<\/h1>/g)].map(m => text(m[1]));
   const tool = byId.get(page.replace(/\.html$/, ''));

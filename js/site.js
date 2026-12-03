@@ -26,8 +26,7 @@
   var CATS = [
     { key: 'data', label: 'Data' },
     { key: 'comp', label: 'Compute' },
-    { key: 'pub', label: 'Writing' },
-    { key: 'focus', label: 'Focus' }
+    { key: 'pub', label: 'Writing' }
   ];
 
   var TOOLS = [
@@ -144,22 +143,6 @@
       next: [['bibtex-sanitizer', 'Clean the rest of each entry'],
              ['bibtex-deduplicator', 'Find duplicate entries'],
              ['doi-fetcher', 'Fetch entries by DOI']] },
-
-    // ---- Focus ----
-    { id: 'pomodoro', name: 'Ambient Pomodoro', cat: 'focus', icon: 'fa-stopwatch',
-      desc: 'A focus timer with adjustable ambient sounds like rain and cafe noise for deep work.',
-      tags: 'pomodoro timer focus study break ambient rain cafe noise productivity',
-      next: [['decision', 'Settle a choice before the next session'],
-             ['sandbox', 'Take a short visual break']] },
-    { id: 'decision', name: 'Decision Matrix', cat: 'focus', icon: 'fa-code-branch',
-      desc: 'Weigh options against criteria in a scored matrix to rank your best choice.',
-      tags: 'decision matrix weighted criteria choose choice compare options score rank',
-      next: [['pomodoro', 'Start a focused session'],
-             ['sandbox', 'Take a short visual break']] },
-    { id: 'sandbox', name: 'Kinetic Sandbox', cat: 'focus', icon: 'fa-atom',
-      desc: 'An interactive particle field that scatters from your pointer and gathers while you hold it, a calm visual break.',
-      tags: 'particle physics simulation sandbox playground relax break',
-      next: [['pomodoro', 'Get back to a focused session']] }
   ];
 
   var byId = {};
@@ -529,6 +512,19 @@
       el.addEventListener('animationend', function () { el.classList.remove('stk-reveal'); });
     });
   }
+
+  // A link to a section folded away (#method, #how-it-works) opens the fold,
+  // and so does one to anything inside it.
+  function unfold() {
+    var id = decodeURIComponent(location.hash.slice(1));
+    var el = id && document.getElementById(id);
+    if (!el) return;
+    var inner = el.querySelector && el.querySelector('details.stk-fold');
+    if (inner) inner.open = true;
+    for (var d = el.closest && el.closest('details.stk-fold'); d; d = d.parentElement && d.parentElement.closest('details.stk-fold')) d.open = true;
+  }
+  window.addEventListener('hashchange', unfold);
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', unfold); else unfold();
 
   window.STEMKit = {
     typeset: typeset,

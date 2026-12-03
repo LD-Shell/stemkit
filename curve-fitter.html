@@ -74,10 +74,7 @@
     <script defer src="js/dependencies/katex.min.js"></script>
 
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "HowTo", "name": "How to fit an equation to your data", "totalTime": "PT3M", "step": [{"@type": "HowToStep", "position": 1, "name": "Add your data", "text": "Paste columns of numbers or open a CSV, TSV, TXT or DAT file. A header row names the columns; tabs, commas, semicolons and spaces all work, and decimal commas are read with semicolons."}, {"@type": "HowToStep", "position": 2, "name": "Type the equation", "text": "Write the model in your own names, such as y = A*exp(-t/tau) + y0, or start from a preset. Check which data column each variable reads, and give starting values, bounds or fixed values if you want them."}, {"@type": "HowToStep", "position": 3, "name": "Read the results", "text": "The fit runs as you type. Each parameter is shown with its standard error, 95% confidence interval and relative uncertainty, with R², RMSE, reduced chi-squared, AIC and BIC. Copy them as text, CSV or a LaTeX table."}, {"@type": "HowToStep", "position": 4, "name": "Style and export the plot", "text": "Set the size, fonts, ticks, colours, residual panel and confidence band; the preview follows every change. Export the figure as PDF, PNG or SVG."}, {"@type": "HowToStep", "position": 5, "name": "Copy the Python script", "text": "Copy or download the script, which fits the same data with scipy.optimize.curve_fit and draws the same figure with matplotlib."}]}
-</script>
-<script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is my data sent to a server?", "acceptedAnswer": {"@type": "Answer", "text": "No. Reading the data, fitting, plotting and writing the script all happen in your browser. Nothing is uploaded."}}, {"@type": "Question", "name": "Do the results match SciPy?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The fit minimises the same sum of squares as scipy.optimize.curve_fit with the Levenberg-Marquardt method, and the covariance, standard errors and confidence intervals are computed as curve_fit computes them, including the absolute_sigma setting. The Python script the page writes prints the same values."}}, {"@type": "Question", "name": "How does the page decide which names are fitted?", "acceptedAnswer": {"@type": "Answer", "text": "Every name in the equation that is not a variable, a function, pi or e is a parameter. The variable is the one listed in f(x) =, or a usual name such as x, t, T or V, or a name that matches a column header. You can move any name between variable and parameter."}}, {"@type": "Question", "name": "What if the fit finds a poor curve or does not converge?", "acceptedAnswer": {"@type": "Answer", "text": "The page searches for starting values itself, but a model with several minima can still settle in the wrong one. Give starting values near the answer, set bounds, or hold a parameter fixed at a known value."}}, {"@type": "Question", "name": "Why does it say two parameters cannot be told apart?", "acceptedAnswer": {"@type": "Answer", "text": "The data fix only a combination of them. In k = A*exp(-Ea/(R*T)) only the ratio Ea/R matters, so R has to be held at its known value. The page offers to do that for common physical constants."}}, {"@type": "Question", "name": "What do the standard errors and confidence intervals mean?", "acceptedAnswer": {"@type": "Answer", "text": "The standard error is the square root of the parameter's variance from the fit's covariance matrix, scaled by the reduced chi-squared unless your uncertainties are absolute. The 95% interval is the value plus or minus Student's t on n - p degrees of freedom times the standard error."}}, {"@type": "Question", "name": "Can I fit a function of two variables?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Write z = a*x + b*y + c, or list the variables as f(x, y) =, and map each to a column. The plot then shows the observed values against the fitted ones."}}]}
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is my data sent to a server?", "acceptedAnswer": {"@type": "Answer", "text": "No. Reading the data, fitting, plotting and writing the script all happen in your browser. Nothing is uploaded."}}, {"@type": "Question", "name": "Do the results match SciPy?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The fit minimises the same sum of squares as scipy.optimize.curve_fit with the Levenberg-Marquardt method, and the covariance, standard errors and confidence intervals are computed as curve_fit computes them, including the absolute_sigma setting. The Python script the page writes prints the same values."}}]}
 </script>
     <link rel="stylesheet" href="src/home.css">
     <link rel="stylesheet" href="src/output.css">
@@ -102,7 +99,6 @@
                     <a href="index.html#data-tools" class="stk-navlink" data-stk-cat="data">Data</a>
                     <a href="index.html#comp-tools" class="stk-navlink" data-stk-cat="comp">Compute</a>
                     <a href="index.html#pub-tools" class="stk-navlink" data-stk-cat="pub">Writing</a>
-                    <a href="index.html#focus-tools" class="stk-navlink" data-stk-cat="focus">Focus</a>
                     <button type="button" class="stk-find" data-stk-find aria-haspopup="dialog" aria-label="Find a tool">
                         <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><span class="hidden lg:inline">Find a tool</span><kbd class="hidden lg:inline" data-stk-find-kbd>Ctrl K</kbd>
                     </button>
@@ -130,7 +126,6 @@
                 <a href="index.html#data-tools" class="stk-navlink block py-3 px-4 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800" data-stk-cat="data">Data</a>
                 <a href="index.html#comp-tools" class="stk-navlink block py-3 px-4 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800" data-stk-cat="comp">Compute</a>
                 <a href="index.html#pub-tools" class="stk-navlink block py-3 px-4 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800" data-stk-cat="pub">Writing</a>
-                <a href="index.html#focus-tools" class="stk-navlink block py-3 px-4 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800" data-stk-cat="focus">Focus</a>
                 <div class="pt-3 mt-2 border-t border-slate-100 dark:border-slate-800">
                     <button type="button" class="w-full flex items-center justify-center gap-2 bg-brand-600 hover:bg-brand-700 text-white py-3 rounded-xl shadow-md transition-colors" data-stk-find aria-haspopup="dialog">
                         <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i> Find a tool
@@ -388,24 +383,17 @@
 
     <section class="stk-section" id="how-to-use" aria-label="How to use this tool">
         <div class="stk-wrap">
-            <span class="stk-chip"><i class="fa-solid fa-wave-square"></i> How-to guide</span>
+            <span class="stk-chip"><i class="fa-solid fa-wave-square"></i> Video guide</span>
             <h2 class="stk-h2">How to fit an equation to your data</h2>
             <p class="stk-lead">Paste the data, type the equation, and read the parameters; the plot and the Python script follow every change. Nothing leaves your browser.</p>
             <section id="tutorial" class="stk-tut-slot" data-tutorial="curve-fitter"></section>
-            <div class="stk-grid stk-grid-2">
-                <div class="stk-step"><span class="stk-num">1</span><div><h3>Add your data</h3><p>Paste columns of numbers, drop a file anywhere on the fitter or open one (.csv, .tsv, .txt, .dat). Tabs, commas, semicolons and spaces all work; with semicolons, tabs or spaces a decimal comma such as <code>1,5</code> is read as 1.5. A first row of names, such as <code>Time (s)</code>, names the columns (<code>time</code>).</p></div></div>
-                <div class="stk-step"><span class="stk-num">2</span><div><h3>Type the equation</h3><p>Write it in your own names, such as <code>y = A*exp(-t/tau) + y0</code>, or start from a preset. The page shows how it read the equation and points at any mistake. Check that each variable reads the right column, and add starting values, bounds or fixed values if you need them.</p></div></div>
-                <div class="stk-step"><span class="stk-num">3</span><div><h3>Read the results</h3><p>Each parameter comes with its standard error, 95% confidence interval and relative uncertainty, and the fit with R², RMSE, AIC and BIC (reduced χ² when you give uncertainties). Warnings say in words when a parameter is poorly determined. Copy the table as text, CSV or LaTeX.</p></div></div>
-                <div class="stk-step"><span class="stk-num">4</span><div><h3>Style and export the plot</h3><p>Set the figure size, fonts, axis labels, ticks, colours, a residual panel and the confidence band. The preview is the exported figure in miniature. Export it as PDF, PNG or SVG.</p></div></div>
-                <div class="stk-step"><span class="stk-num">5</span><div><h3>Take the Python script</h3><p>Copy or download the script. It holds the data, or reads it from a CSV file you download beside it, fits it with <code>curve_fit</code>, prints the same parameters and saves the same figure.</p></div></div>
-                <div class="stk-step"><span class="stk-num">&#10003;</span><div><h3>Come back later</h3><p>The page remembers your equation, column choices, parameter settings and plot style in this browser, and the data too when it is under 200 kB. <strong>Reset</strong> clears it all.</p></div></div>
-            </div>
         </div>
     </section>
 
     <section class="stk-section" id="how-it-works" aria-label="How it works">
         <div class="stk-wrap">
-            <h2 class="stk-h2">How the fitting works</h2>
+            <details class="stk-fold">
+                <summary><h2 class="stk-h2">How the fitting works</h2></summary>
             <div class="stk-grid stk-grid-2">
                 <div class="stk-card"><h3>Your equation, read as mathematics</h3><p>The equation is parsed into a tree, never run as code, so it can only compute arithmetic. <code>2x</code> and <code>3(x + 1)</code> multiply, <code>^</code> and <code>**</code> are powers, and <code>bx</code> is one name (write <code>b*x</code>). A likely slip, such as <code>t/2tau</code> or a misspelt function, is pointed out with the reading the page used.</p></div>
                 <div class="stk-card"><h3>Non-linear least squares</h3><p>The parameters minimise the sum of squared residuals on your data as given, with no log transform. The minimiser is Levenberg&ndash;Marquardt with exact derivatives of your equation, as SciPy&rsquo;s <code>curve_fit</code> uses when there are no bounds. With uncertainties, each residual is divided by its &sigma;.</p></div>
@@ -416,13 +404,15 @@
                 <i class="fa-solid fa-circle-info" style="margin-top:.15rem;"></i>
                 <div><strong>A good R² is not proof of the model.</strong> Look at the residual panel: residuals that wander in a pattern rather than scatter around zero mean the equation misses something, however close R² is to 1. A model with nearly as many parameters as points will fit anything.</div>
             </div>
+            </details>
         </div>
     </section>
 
     <section class="stk-section" id="method" aria-label="Method and equations">
         <div class="stk-wrap" style="max-width:52rem;">
             <span class="stk-chip"><i class="fa-solid fa-square-root-variable"></i> Method and equations</span>
-            <h2 class="stk-h2">The mathematics behind the fit</h2>
+            <details class="stk-fold">
+                <summary><h2 class="stk-h2">The mathematics behind the fit</h2></summary>
             <p class="stk-lead">The fit minimises the weighted sum of squared residuals, and every number the page reports follows <strong>scipy.optimize.curve_fit</strong>.</p>
 
             <p class="stk-eqn-label">For a model <span class="stk-tex">f(x;\,\theta)</span> with parameters <span class="stk-tex">\theta</span>, the fit minimises</p>
@@ -437,6 +427,7 @@
             <div class="stk-math"><span class="stk-tex" data-display>\mathrm{RMSE}=\sqrt{\frac{1}{n}\sum_i\bigl(y_i-\hat y_i\bigr)^2},\qquad \chi^2_\nu=\frac{\chi^2}{n-p}</span></div>
             <div class="stk-math"><span class="stk-tex" data-display>\mathrm{AIC}=n\ln\frac{\chi^2}{n}+2p,\qquad \mathrm{BIC}=n\ln\frac{\chi^2}{n}+p\ln n</span></div>
             <p class="stk-where">RMSE is unweighted and in the units of <span class="stk-tex">y</span>. <span class="stk-tex">R^2</span>, AIC and BIC use the weights when you give uncertainties. AIC and BIC compare models fitted to the same data: lower is better. A fixed parameter does not count in <span class="stk-tex">p</span>.</p>
+            </details>
             <h3 class="stk-refs-h">References &amp; documentation</h3>
             <ol class="stk-refs-list">
                 <li>Levenberg, K. (1944). A method for the solution of certain non-linear problems in least squares. <em>Quarterly of Applied Mathematics</em>, 2(2), 164&ndash;168.</li>
@@ -453,7 +444,7 @@
         <div class="stk-wrap" style="max-width:52rem;">
             <h2 class="stk-h2">Frequently asked questions</h2>
             <div style="margin-top:1rem;">
-                <details class="stk-faq"><summary>Is my data sent to a server?</summary><div>No. Reading the data, fitting, plotting and writing the script all happen in your browser. Nothing is uploaded.</div></details><details class="stk-faq"><summary>Do the results match SciPy?</summary><div>Yes. The fit minimises the same sum of squares as <code>scipy.optimize.curve_fit</code> with the Levenberg&ndash;Marquardt method, and the covariance, standard errors and confidence intervals are computed as <code>curve_fit</code> computes them, including the <code>absolute_sigma</code> setting. The script the page writes starts from the page&rsquo;s result and prints the same values. With bounds, SciPy switches to its trust-region method, which ends in the same place when the fit settles inside the bounds.</div></details><details class="stk-faq"><summary>How does the page decide which names are fitted?</summary><div>Every name in the equation that is not a variable, a function, <code>pi</code> or <code>e</code> is a parameter. The variable is the one listed in <code>f(x) =</code>, or a usual name such as <code>x</code>, <code>t</code>, <code>T</code> or <code>V</code>, or a name that matches a column header. You can move any name between variable and parameter, and fit <code>e</code> as a parameter if you meant one.</div></details><details class="stk-faq"><summary>What if the fit finds a poor curve or does not converge?</summary><div>The page searches for starting values itself, but a model with several minima, such as a sum of peaks or an oscillation, can still settle in the wrong one. Give starting values near the answer, set bounds, or hold a parameter fixed at a known value; <strong>Start from the fit</strong> copies the current result into the starting values so you can refine it step by step.</div></details><details class="stk-faq"><summary>Why does it say two parameters cannot be told apart?</summary><div>The data fix only a combination of them. In <code>k = A*exp(-Ea/(R*T))</code> only the ratio <code>Ea/R</code> matters, so <code>R</code> has to be held at its known value. The page recognises common physical constants (R, k_B, N_A, F, h, hbar, Vt) and offers to hold them fixed.</div></details><details class="stk-faq"><summary>What do the standard errors and confidence intervals mean?</summary><div>The standard error is the square root of the parameter&rsquo;s variance from the covariance matrix, scaled by the reduced &chi;&sup2; unless your uncertainties are absolute. The 95% interval is the value plus or minus Student&rsquo;s <em>t</em> on <em>n</em>&nbsp;&minus;&nbsp;<em>p</em> degrees of freedom times the standard error. A parameter that ends on a bound is flagged, because its uncertainty then describes a constrained estimate.</div></details><details class="stk-faq"><summary>What are the uncertainty column and &ldquo;absolute&rdquo;?</summary><div>Give a column of one-standard-deviation uncertainties of <em>y</em> and each point is weighted by 1/&sigma;&sup2;. Tick <em>absolute</em> when they are real standard deviations: the parameter errors then follow from them directly, and the reduced &chi;&sup2; tells you whether the scatter matches them (about 1). Untick it when they are only relative weights: the errors are then scaled to the scatter of the data.</div></details><details class="stk-faq"><summary>Can I fit a function of two variables?</summary><div>Yes. Write <code>z = a*x + b*y + c</code>, or list the variables as <code>f(x, y) =</code>, and give each its column. The plot then shows the observed values against the fitted ones, with the line where they would be equal.</div></details>
+                <details class="stk-faq"><summary>Is my data sent to a server?</summary><div>No. Reading the data, fitting, plotting and writing the script all happen in your browser. Nothing is uploaded.</div></details><details class="stk-faq"><summary>Do the results match SciPy?</summary><div>Yes. The fit minimises the same sum of squares as <code>scipy.optimize.curve_fit</code> with the Levenberg&ndash;Marquardt method, and the covariance, standard errors and confidence intervals are computed as <code>curve_fit</code> computes them, including the <code>absolute_sigma</code> setting. The script the page writes starts from the page&rsquo;s result and prints the same values. With bounds, SciPy switches to its trust-region method, which ends in the same place when the fit settles inside the bounds.</div></details>
             </div>
             <div class="stk-refs">
                 <a href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.curve_fit.html" target="_blank" rel="noopener"><i class="fa-brands fa-python"></i> scipy.optimize.curve_fit</a><a href="https://en.wikipedia.org/wiki/Levenberg%E2%80%93Marquardt_algorithm" target="_blank" rel="noopener"><i class="fa-solid fa-chart-line"></i> Levenberg&ndash;Marquardt algorithm</a><a href="https://en.wikipedia.org/wiki/Coefficient_of_determination" target="_blank" rel="noopener"><i class="fa-solid fa-percent"></i> What R² means</a>
@@ -500,14 +491,6 @@
                         <li><a href="bibtex-deduplicator.html">BibTeX Deduplicator</a></li>
                         <li><a href="bibtex-sanitizer.html">BibTeX Sanitizer</a></li>
                         <li><a href="journal-abbreviator.html">Journal Abbreviator</a></li>
-                    </ul>
-                </div>
-                <div>
-                    <h4><i class="fa-solid fa-headphones text-brand-500 dark:text-brand-400 text-xs"></i> Focus &amp; Flow</h4>
-                    <ul>
-                        <li><a href="pomodoro.html">Ambient Pomodoro</a></li>
-                        <li><a href="decision.html">Decision Matrix</a></li>
-                        <li><a href="sandbox.html">Kinetic Sandbox</a></li>
                     </ul>
                 </div>
             </div>

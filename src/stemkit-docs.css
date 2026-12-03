@@ -50,6 +50,14 @@
 .stk-faq > summary::after { content:"+"; position:absolute; right:.25rem; top:1rem; font-weight:700; color:var(--stk-accent-text); font-size:1.2rem; line-height:1; }
 .stk-faq[open] > summary::after { content:"\2212"; }
 .stk-faq > div { padding:0 0 1.1rem; font-size:.9375rem; line-height:1.65; color:var(--stk-fg-3); }
+/* A method section folded away under its heading. The heading stays a real
+   <h2> inside the summary, so the outline and the #method links still find it. */
+.stk-fold > summary { list-style:none; cursor:pointer; position:relative; padding-right:2.5rem; }
+.stk-fold > summary::-webkit-details-marker { display:none; }
+.stk-fold > summary .stk-h2 { margin:0; display:inline; }
+.stk-fold > summary::after { content:"+"; position:absolute; right:.25rem; top:50%; transform:translateY(-50%); font-weight:700; color:var(--stk-accent-text); font-size:1.6rem; line-height:1; }
+.stk-fold[open] > summary::after { content:"\2212"; }
+.stk-fold[open] > summary { margin-bottom:1.25rem; }
 .stk-refs { display:flex; flex-wrap:wrap; gap:.6rem; margin-top:1.25rem; }
 .stk-refs a { display:inline-flex; align-items:center; gap:.4rem; font-size:.875rem; font-weight:600; color:var(--stk-accent-text); background:var(--stk-accent-soft); border:1px solid var(--stk-accent-soft-border); padding:.4rem .8rem; border-radius:9999px; text-decoration:none; }
 .stk-refs a:hover { text-decoration:underline; }

@@ -75,18 +75,6 @@ stylesheet from another host.
 | Inter (variable weight, latin subset, vendored at `css/fonts/inter/` from `@fontsource-variable/inter` 5.3.0, licence text alongside) | SIL OFL 1.1 | https://rsms.me/inter/ |
 | KaTeX fonts | SIL OFL 1.1 | bundled with KaTeX |
 
-## Sounds
-
-The two ambient sounds of the Ambient Pomodoro, in `sound/`, are credited on
-that page and listed here. Both are trimmed and looped.
-
-| File | Recording | Author | Licence |
-|---|---|---|---|
-| `sound/rain.mp3` | Rain_Loop.wav, https://freesound.org/people/Snoopy20111/sounds/399072/ | Snoopy20111 | CC0 1.0 |
-| `sound/cafe.mp3` | small cafe ambience.wav, https://freesound.org/people/Tomlija/sounds/99632/ | Tomlija | CC BY 3.0 |
-
-Brown noise on the same page is generated in the browser and uses no recording.
-
 ## Data
 
 The ISSN List of Title Word Abbreviations at `abbr/abbreviation.csv` is

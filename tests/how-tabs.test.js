@@ -81,10 +81,10 @@ describe('the videos of the guide', () => {
 });
 
 describe('the FAQ of script-generator.html', () => {
-  test('is grouped by engine, with every question under a heading', () => {
+  test('keeps the questions on validation and privacy, with no group headings left over', () => {
     const faq = html.slice(html.indexOf('id="faq"'));
-    const heads = [...faq.matchAll(/<h3 class="stk-faq-group">([^<]+)<\/h3>/g)].map(m => m[1]);
-    expect(heads).toEqual(['GROMACS', 'LAMMPS', 'PLUMED', 'Schedulers and job scripts', 'This page']);
-    expect(faq.indexOf('<details class="stk-faq">')).toBeGreaterThan(faq.indexOf('stk-faq-group'));
+    const asked = [...faq.matchAll(/<details class="stk-faq"><summary>([^<]+)<\/summary>/g)].map(m => m[1]);
+    expect(asked).toEqual(['Is this a validated production input?', 'Is my data uploaded anywhere?']);
+    expect(faq).not.toContain('stk-faq-group');
   });
 });

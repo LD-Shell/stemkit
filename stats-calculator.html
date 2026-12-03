@@ -103,7 +103,6 @@
                     <a href="index.html#data-tools" class="stk-navlink" data-stk-cat="data">Data</a>
                     <a href="index.html#comp-tools" class="stk-navlink" data-stk-cat="comp">Compute</a>
                     <a href="index.html#pub-tools" class="stk-navlink" data-stk-cat="pub">Writing</a>
-                    <a href="index.html#focus-tools" class="stk-navlink" data-stk-cat="focus">Focus</a>
                     <button type="button" class="stk-find" data-stk-find aria-haspopup="dialog" aria-label="Find a tool">
                         <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><span class="hidden lg:inline">Find a tool</span><kbd class="hidden lg:inline" data-stk-find-kbd>Ctrl K</kbd>
                     </button>
@@ -131,7 +130,6 @@
                 <a href="index.html#data-tools" class="stk-navlink block py-3 px-4 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800" data-stk-cat="data">Data</a>
                 <a href="index.html#comp-tools" class="stk-navlink block py-3 px-4 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800" data-stk-cat="comp">Compute</a>
                 <a href="index.html#pub-tools" class="stk-navlink block py-3 px-4 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800" data-stk-cat="pub">Writing</a>
-                <a href="index.html#focus-tools" class="stk-navlink block py-3 px-4 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800" data-stk-cat="focus">Focus</a>
                 <div class="pt-3 mt-2 border-t border-slate-100 dark:border-slate-800">
                     <button type="button" class="w-full flex items-center justify-center gap-2 bg-brand-600 hover:bg-brand-700 text-white py-3 rounded-xl shadow-md transition-colors" data-stk-find aria-haspopup="dialog">
                         <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i> Find a tool
@@ -410,8 +408,9 @@
         <div class="stk-docs">
         <section class="stk-section" id="method" aria-label="Method and references">
             <div class="stk-wrap">
-                <span class="stk-chip"><i class="fa-solid fa-square-root-variable"></i> Method and references</span>
-                <h2 class="stk-h2">What each test computes, and how to read it</h2>
+            <span class="stk-chip"><i class="fa-solid fa-square-root-variable"></i> Method and references</span>
+            <details class="stk-fold">
+                <summary><h2 class="stk-h2">What each test computes, and how to read it</h2></summary>
                 <p class="stk-lead">Every statistic is computed in your browser from its standard definition. The Student <em>t</em> and central <em>F</em> tail probabilities come from jStat's incomplete beta function and the studentized range from jStat; the normal tail uses jStat's erfc up to |<em>z</em>| = 8 and an asymptotic series beyond that, and the &chi;² upper tail is computed by STEMKit itself with a continued fraction, so very small p-values are not rounded to zero. The independent-samples default is <strong>Welch's t-test</strong>, which does not assume equal variances, and every test reports an <strong>effect size</strong> and, where standard, a <strong>95% confidence interval</strong>. Each result comes with a <strong>table of descriptive statistics</strong>, a <strong>plot of the data</strong>, and, for three or more groups, <strong>post-hoc pairwise comparisons</strong>. Assumptions are checked as you choose, and a suggestion appears when another test would suit the data better; the page never changes the test for you.</p>
 
                 <div class="doc-tabs" role="tablist" aria-label="Method">
@@ -523,7 +522,10 @@
                     <p class="stk-where"><span class="hl">The plot.</span> For group comparisons, a box shows the median and quartiles and whiskers reach the furthest values within 1.5 × IQR of the box (Tukey 1977); every observation is drawn, spread sideways by a fixed pattern so the plot is the same each time, and joined by pair in a paired design; the diamond and bar beside each box are the mean and its 95% CI, so skew shows as a gap between the median and the mean. One-sample tests add a dashed line at μ₀. Correlations are a scatter with the ordinary least-squares line of y on x, drawn across the data; for Spearman the line is for reference only. The preview is the saved figure: press Style to set its size, fonts, colours and axes, then save it as PDF, PNG or SVG. The Python script under the results holds the data the test used, reruns the test with scipy (for the rank tests, with the method the page used, exact or approximate, passed explicitly), prints the result, and draws the same plot with matplotlib.</p>
                 </div>
 
-                <h3 class="stk-refs-h">References</h3>
+
+                <p class="stk-credit">All computation runs entirely in your browser, your data never leaves your device. Results are a rigorous starting point; for regulatory or high-stakes analyses, confirm in a validated package (R, SciPy, SAS).</p>
+            </details>
+            <h3 class="stk-refs-h">References</h3>
                 <ol class="stk-refs-list">
                     <li>Welch, B.&nbsp;L. (1947). The generalization of "Student's" problem when several different population variances are involved. <em>Biometrika</em>, 34(1–2), 28–35. <a href="https://doi.org/10.1093/biomet/34.1-2.28" target="_blank" rel="noopener">doi:10.1093/biomet/34.1-2.28</a>.</li>
                     <li>Welch, B.&nbsp;L. (1951). On the comparison of several mean values: an alternative approach. <em>Biometrika</em>, 38(3–4), 330–336. <a href="https://doi.org/10.1093/biomet/38.3-4.330" target="_blank" rel="noopener">doi:10.1093/biomet/38.3-4.330</a>. (Welch's ANOVA.)</li>
@@ -550,14 +552,12 @@
                     <li>American Psychological Association (2020). <em>Publication Manual of the APA</em> (7th ed.). (Statistical reporting conventions.)</li>
                     <li>jStat, JavaScript statistical library (distribution CDFs and inverse CDFs). <a href="https://jstat.github.io/" target="_blank" rel="noopener">jstat.github.io</a>. Formulas typeset with <a href="https://katex.org/" target="_blank" rel="noopener">KaTeX</a>. Every test is checked in the <code>stemkit-core</code> test suite: against SciPy where SciPy has the test, against statsmodels for Welch's ANOVA, and for Games–Howell and Dunn's test against their formulas evaluated with SciPy's distributions.</li>
                 </ol>
-
-                <div class="stk-refs">
+            <div class="stk-refs">
                     <a href="https://jstat.github.io/" target="_blank" rel="noopener"><i class="fa-solid fa-code"></i> jStat</a>
                     <a href="https://doi.org/10.1093/biomet/34.1-2.28" target="_blank" rel="noopener"><i class="fa-solid fa-book"></i> Welch (1947)</a>
                     <a href="https://www.papaparse.com/" target="_blank" rel="noopener"><i class="fa-solid fa-file-csv"></i> PapaParse</a>
                 </div>
-                <p class="stk-credit">All computation runs entirely in your browser, your data never leaves your device. Results are a rigorous starting point; for regulatory or high-stakes analyses, confirm in a validated package (R, SciPy, SAS).</p>
-            </div>
+        </div>
         </section>
 
         <!-- ================= FAQ ================= -->
@@ -565,15 +565,15 @@
             <div class="stk-wrap" style="max-width:52rem;">
                 <h2 class="stk-h2">Frequently asked questions</h2>
                 <div style="margin-top:1rem;">
-                    <details class="stk-faq"><summary>Which test should I use?</summary><div>Pick the test that matches your design (two groups, paired measurements, three or more groups, one group against a value, or two variables) and look at the <strong>Which test?</strong> box under the picker. It runs the normality and equal-variance checks on the columns you chose and suggests a test with one line of reasoning; <em>Use this test</em> switches to it. The rules are listed under Method, "Which test?". The suggestion is a starting point: it cannot know that your data are ordinal, or that a paired design was intended, so the choice stays yours.</div></details>
-                    <details class="stk-faq"><summary>Why is Welch's t-test the default instead of the classic Student's t-test?</summary><div>Because the equal-variance assumption behind the pooled Student's t-test is often violated in real data, and when it is, the pooled test's error rates are wrong. Welch's t-test does not assume equal variances, controls the Type&nbsp;I error rate well across a wide range of conditions, and loses very little power when variances happen to be equal. It's the modern recommended default; the pooled version is still offered for when you've confirmed equal variances.</div></details>
-                    <details class="stk-faq"><summary>What does the tool report besides a p-value?</summary><div>An <strong>effect size</strong> for every test (Cohen's d, η²/ω², ε², r/r², ρ, or a rank-biserial correlation), a <strong>95% confidence interval</strong> where one is standard, automatic <strong>assumption checks</strong>, a <strong>table of descriptive statistics</strong> per group, a <strong>plot</strong> of the data, and, for three or more groups, <strong>post-hoc pairwise comparisons</strong>. The tables copy as CSV, Markdown or LaTeX, and the plot downloads as SVG or PNG.</div></details>
-                    <details class="stk-faq"><summary>What data layouts are supported, wide or long?</summary><div>Both. <strong>Wide</strong> format puts each group in its own column (e.g. columns <code>GroupA</code>, <code>GroupB</code>, <code>GroupC</code>). <strong>Long / tidy</strong> format, the default export from R, pandas and most statistical software, puts all the numbers in one <code>value</code> column and the group labels in another (e.g. <code>value</code>, <code>group</code>). The tool auto-detects which you've pasted; if the guess is wrong, use the Format dropdown to force Wide or Long, and in Long mode pick which column holds the values and which holds the group labels.</div></details>
-                    <details class="stk-faq"><summary>How do I compare more than two groups, and find out which ones differ?</summary><div>Choose one of the tests under "Three or more independent groups" and the group selector switches to a multi-select: hold Ctrl/Cmd (or Shift) to pick every column that represents a group. In long format, every level of your group column becomes a selectable group. With three or more groups the results add a <strong>pairwise comparisons</strong> table: Tukey HSD after the one-way ANOVA, Games–Howell after Welch's ANOVA, and Dunn's test with Holm's adjustment after Kruskal–Wallis. Running separate t-tests between every pair instead would inflate the chance of a false positive: with 5 groups there are 10 pairs, and at .05 each the chance of at least one false positive approaches 40%.</div></details>
-                    <details class="stk-faq"><summary>How do I test my measurements against a certified or theoretical value?</summary><div>Choose "One-sample t-test", pick the column, and enter the reference value in <strong>Compare with (μ₀)</strong>: a certified concentration, a literature melting point, or 0 for "no change". The result gives the mean's 95% CI and the difference from μ₀ with its CI, and the plot draws μ₀ as a dashed line. If the replicates are skewed, the one-sample Wilcoxon signed-rank test compares their median with μ₀ instead.</div></details>
-                    <details class="stk-faq"><summary>When should I trust the non-parametric tests instead?</summary><div>When the normality check flags a departure (especially with small samples), or when your data are ordinal or have heavy outliers. Mann–Whitney U replaces the independent t-test, Wilcoxon signed-rank the paired and one-sample t-tests, Kruskal–Wallis the ANOVA, and Spearman's ρ the Pearson correlation. They work on ranks and make no normality assumption. For small samples the Mann–Whitney and signed-rank p-values are exact, as SciPy computes them by default; otherwise, and for Mann–Whitney whenever values are tied, they use a tie-corrected normal approximation, and Kruskal–Wallis always uses a chi-squared one. These approximations are accurate for moderate-to-large n but rough for very small samples, which the result then flags for Kruskal–Wallis and Mann–Whitney.</div></details>
-                    <details class="stk-faq"><summary>What does the plot show, and can I put it in a paper?</summary><div>For groups: a box plot (median, quartiles, whiskers to 1.5 × IQR), every observation as a dot, and the mean with its 95% CI beside each box, which together show the spread, the outliers, the sample size and the precision of the mean that a bar chart hides. For correlations: a scatter with the least-squares line. The figure has its own white background whatever theme you are viewing in; set its size and fonts with Style and save it as PDF, PNG or SVG (text stays editable in the PDF and SVG), or copy the Python script, which draws the same figure with matplotlib.</div></details>
-                    <details class="stk-faq"><summary>Why are my p-values reported without a leading zero?</summary><div>That's APA style, probabilities that can't exceed 1 are written as p = .032, not 0.032. Values below .001 are shown as "&lt; .001" because the exact figure isn't meaningfully precise at that scale.</div></details>
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
                     <details class="stk-faq"><summary>Is my data sent anywhere?</summary><div>No. The data is read, and all statistics and the plot made, locally in your browser. Nothing you paste or upload is transmitted or stored.</div></details>
                 </div>
                 <p class="stk-credit">Built for reproducible, defensible statistical reporting.</p>
@@ -617,14 +617,6 @@
                         <li><a href="bibtex-deduplicator.html">BibTeX Deduplicator</a></li>
                         <li><a href="bibtex-sanitizer.html">BibTeX Sanitizer</a></li>
                         <li><a href="journal-abbreviator.html">Journal Abbreviator</a></li>
-                    </ul>
-                </div>
-                <div>
-                    <h4><i class="fa-solid fa-headphones text-brand-500 dark:text-brand-400 text-xs"></i> Focus &amp; Flow</h4>
-                    <ul>
-                        <li><a href="pomodoro.html">Ambient Pomodoro</a></li>
-                        <li><a href="decision.html">Decision Matrix</a></li>
-                        <li><a href="sandbox.html">Kinetic Sandbox</a></li>
                     </ul>
                 </div>
             </div>

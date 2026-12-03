@@ -59,7 +59,7 @@ function visible(html) {
 function blocks(html) {
   const out = [];
   for (const re of [/<p\b[^>]*>([\s\S]*?)<\/p>/g, /<li\b[^>]*>([\s\S]*?)<\/li>/g,
-    /<details\b[^>]*>([\s\S]*?)<\/details>/g, /<div class="stk-note"[^>]*>([\s\S]*?)<\/div><\/div>/g]) {
+    /<details\b(?![^>]*stk-fold)[^>]*>([\s\S]*?)<\/details>/g, /<div class="stk-note"[^>]*>([\s\S]*?)<\/div><\/div>/g]) {
     for (const m of html.matchAll(re)) out.push(visible(m[1]));
   }
   return out;
@@ -71,14 +71,6 @@ function methodPane(name) {
   const next = PAGE.indexOf('data-doc-pane="', start + 1);
   expect(start).toBeGreaterThan(0);
   return PAGE.slice(start, next > start ? next : undefined);
-}
-
-/** A FAQ entry's question and answer, found by the start of the question. */
-function faq(question) {
-  const m = [...PAGE.matchAll(/<details class="stk-faq">([\s\S]*?)<\/details>/g)]
-    .find(d => visible(d[1]).startsWith(question));
-  expect(m).toBeDefined();
-  return visible(m[1]);
 }
 
 /** Every "PLUMED 2.9, 2.10 or 2.11"-style list of releases in a text. */
@@ -223,15 +215,12 @@ describe('PLUMED notes: the releases, the menu and the commands match the page',
   const menu = PAGE.match(/<select id="plumedVersion"[^>]*>([\s\S]*?)<\/select>/);
   const offered = [...menu[1].matchAll(/<option value="([^"]+)"/g)].map(m => m[1]);
   const lead = visible(methodPane('plumed').match(/<p class="stk-lead">([\s\S]*?)<\/p>/)[1]);
-  const answer = faq('How does the PLUMED builder help me?');
 
-  test('the notes and the FAQ list exactly the releases the menu offers', () => {
+  test('the notes list exactly the releases the menu offers', () => {
     expect(offered.length).toBeGreaterThanOrEqual(3);
-    for (const text of [lead, answer]) {
-      const lists = releaseLists(text);
-      expect(lists.length).toBeGreaterThanOrEqual(1);
-      for (const list of lists) expect(list).toEqual(offered);
-    }
+    const lists = releaseLists(lead);
+    expect(lists.length).toBeGreaterThanOrEqual(1);
+    for (const list of lists) expect(list).toEqual(offered);
   });
 
   test('they say where the menu is: the panel that holds it', () => {
@@ -239,10 +228,8 @@ describe('PLUMED notes: the releases, the menu and the commands match the page',
     const panel = PAGE.lastIndexOf('<section class="stk-panel"', at);
     const title = visible(PAGE.slice(panel, at).match(/<h2 class="stk-panel-t"[^>]*>([\s\S]*?)<\/h2>/)[1]);
     expect(title).toBe('System and setup');
-    for (const text of [lead, answer]) {
-      expect(text).toContain(title);
-      expect(text).not.toMatch(/next to the CV list/);
-    }
+    expect(lead).toContain(title);
+    expect(lead).not.toMatch(/next to the CV list/);
   });
 
   // Every `plumed ...` command a visitor may copy from the page.

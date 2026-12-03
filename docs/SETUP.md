@@ -26,7 +26,7 @@ console shows a CORS error. Serve over HTTP.
 
 ```bash
 npm install
-npm test               # 5081 tests in 67 suites
+npm test               # 5060 tests in 66 suites
 npm run test:coverage  # see docs/COVERAGE.md
 node tests/smoke.mjs   # end-to-end against a real install
 ```
@@ -93,8 +93,8 @@ stemkit/
 ├── docs/                   setup, stylesheets, figures, coverage
 ├── paper/                  the JOSS paper (paper.md) and the preprint
 │                           (preprint.tex, preprint.md, preprint.pdf)
-├── css/, assets/, sound/   fonts (Inter and Font Awesome are vendored),
-│                           icons, sample files, audio; assets/tutorials/
+├── css/, assets/           fonts (Inter and Font Awesome are vendored),
+│                           icons, sample files; assets/tutorials/
 │                           holds the video thumbnails
 └── package.json            stemkit-core
 ```
@@ -186,7 +186,6 @@ then. A new library that needs `eval`, a worker or another host gets it in the
 |---|---|---|
 | Computation in `src/core/`, styles in `src/tools/` | 17 | fully converted; the MD workflow generator takes its job header from `core/scheduler` through `js/script-generator-slurm.js`, its launcher and environment from `core/scheduler` directly, and its GROMACS, PLUMED and LAMMPS tabs from the `gromacs-*`, `plumed-*` and `lammps-*` modules |
 | Styles in `src/tools/`, computation still in the page script | 1 | structure inspector (`js/structure-inspector-selection.js` exists but is not applied; its header says why the two parsers do not yet agree) |
-| Styles in `src/tools/`, no computation to move | 3 | pomodoro, decision, sandbox |
 
 `CONTRIBUTING.md` covers where new code belongs. `CHANGELOG.md` records what
 changed, including fixes that alter reported output.

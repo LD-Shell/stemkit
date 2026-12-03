@@ -92,7 +92,6 @@
                     <a href="index.html#data-tools" class="stk-navlink" data-stk-cat="data">Data</a>
                     <a href="index.html#comp-tools" class="stk-navlink" data-stk-cat="comp">Compute</a>
                     <a href="index.html#pub-tools" class="stk-navlink" data-stk-cat="pub">Writing</a>
-                    <a href="index.html#focus-tools" class="stk-navlink" data-stk-cat="focus">Focus</a>
                     <button type="button" class="stk-find" data-stk-find aria-haspopup="dialog" aria-label="Find a tool">
                         <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><span class="hidden lg:inline">Find a tool</span><kbd class="hidden lg:inline" data-stk-find-kbd>Ctrl K</kbd>
                     </button>
@@ -120,7 +119,6 @@
                 <a href="index.html#data-tools" class="stk-navlink block py-3 px-4 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800" data-stk-cat="data">Data</a>
                 <a href="index.html#comp-tools" class="stk-navlink block py-3 px-4 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800" data-stk-cat="comp">Compute</a>
                 <a href="index.html#pub-tools" class="stk-navlink block py-3 px-4 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800" data-stk-cat="pub">Writing</a>
-                <a href="index.html#focus-tools" class="stk-navlink block py-3 px-4 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800" data-stk-cat="focus">Focus</a>
                 <div class="pt-3 mt-2 border-t border-slate-100 dark:border-slate-800">
                     <button type="button" class="w-full flex items-center justify-center gap-2 bg-brand-600 hover:bg-brand-700 text-white py-3 rounded-xl shadow-md transition-colors" data-stk-find aria-haspopup="dialog">
                         <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i> Find a tool
@@ -189,23 +187,19 @@
         <!-- ================= HOW TO USE ================= -->
         <section class="stk-section w-full" id="how-to-use" aria-label="How to use this tool">
             <div class="stk-wrap">
-                <span class="stk-chip"><i class="fa-solid fa-right-left"></i> How-to guide</span>
+                <span class="stk-chip"><i class="fa-solid fa-right-left"></i> Video guide</span>
                 <h2 class="stk-h2">How to convert a value</h2>
                 <p class="stk-lead">Every unit of the chosen quantity is on screen at once, so one entry gives you all of its equivalents, each computed from a single reference constant.</p>
                 <section id="tutorial" class="stk-tut-slot" data-tutorial="scientific-converter"></section>
-                <div class="stk-grid stk-grid-3">
-                    <div class="stk-step"><span class="stk-num">1</span><div><h3>Pick a quantity</h3><p>Energy, length, time, force, pressure, dipole moment, charge, polarizability, spectroscopy, temperature, or heat capacity and entropy.</p></div></div>
-                    <div class="stk-step"><span class="stk-num">2</span><div><h3>Type into any field</h3><p>Every other field updates as you type. Standard and exponential notation both work (<code>1.5e-3</code>). Decimals take a point; commas are read only as thousands separators, and only where they can be nothing else (<code>1,234,567</code> or <code>1,234.5</code>), so <code>1,5</code> is refused rather than guessed. In Spectroscopy, wavelength is the reciprocal of the others, so raising it lowers them.</p></div></div>
-                    <div class="stk-step"><span class="stk-num">3</span><div><h3>Copy what you need</h3><p>Each field has a copy button. Results switch to exponential notation above 10<sup>7</sup> and below 10<sup>-4</sup>, and otherwise keep up to eight decimal places.</p></div></div>
-                </div>
             </div>
         </section>
 
         <!-- ================= METHOD & REFERENCES ================= -->
         <section class="stk-section w-full" id="method" aria-label="Method and references">
             <div class="stk-wrap">
-                <span class="stk-chip"><i class="fa-solid fa-square-root-variable"></i> Method and references</span>
-                <h2 class="stk-h2">How the factors are defined, and where they come from</h2>
+            <span class="stk-chip"><i class="fa-solid fa-square-root-variable"></i> Method and references</span>
+            <details class="stk-fold">
+                <summary><h2 class="stk-h2">How the factors are defined, and where they come from</h2></summary>
                 <p class="stk-lead">Every conversion in this tool reduces to a single reference constant per category. The numbers are not rounded conveniences, they are the <strong>2018 CODATA recommended values</strong> and the <strong>exact SI (2019) definitions</strong>. Pick a domain below for the exact relations and the primary source of each constant.</p>
 
                 <div class="doc-tabs" role="tablist" aria-label="Method">
@@ -269,7 +263,10 @@
                     </p>
                 </div>
 
-                <h3 class="stk-refs-h">References &amp; data sources</h3>
+
+                <p class="stk-credit">Conversion factors are the 2018 CODATA / exact SI (2019) values. All computation runs entirely in your browser, nothing you type leaves your device.</p>
+            </details>
+            <h3 class="stk-refs-h">References &amp; data sources</h3>
                 <ol class="stk-refs-list">
                     <li>Tiesinga, E., Mohr, P.&nbsp;J., Newell, D.&nbsp;B., &amp; Taylor, B.&nbsp;N. (2021). <em>CODATA recommended values of the fundamental physical constants: 2018.</em> Rev. Mod. Phys. <strong>93</strong>, 025010. <a href="https://doi.org/10.1103/RevModPhys.93.025010" target="_blank" rel="noopener">doi:10.1103/RevModPhys.93.025010</a>.</li>
                     <li>NIST. <em>Fundamental Physical Constants</em> (2018 CODATA adjustment), Hartree energy, Bohr radius, atomic units of time, force, pressure, electric dipole moment and polarizability, elementary charge. <a href="https://physics.nist.gov/cuu/Constants/" target="_blank" rel="noopener">physics.nist.gov/cuu/Constants</a>.</li>
@@ -280,14 +277,12 @@
                     <li>Case, D.&nbsp;A., <em>et&nbsp;al.</em> <em>AMBER Reference Manual</em> (unit system: kcal&middot;mol<sup>-1</sup>, &Aring;, thermochemical calorie). <a href="https://ambermd.org/Manuals.php" target="_blank" rel="noopener">ambermd.org</a>.</li>
                     <li>Debye unit definition: 1 D = 10<sup>-18</sup> statC&middot;cm = (10<sup>-21</sup>/c) C&middot;m &asymp; 3.335641&times;10<sup>-30</sup> C&middot;m. See NIST Molecular Spectroscopy special-units notes. <a href="https://physics.nist.gov/PhysRefData/MolSpec/Triatomic/Html/sec5.html" target="_blank" rel="noopener">physics.nist.gov</a>.</li>
                 </ol>
-
-                <div class="stk-refs">
+            <div class="stk-refs">
                     <a href="https://physics.nist.gov/cuu/Constants/" target="_blank" rel="noopener"><i class="fa-solid fa-book"></i> NIST CODATA constants</a>
                     <a href="https://www.bipm.org/en/publications/si-brochure" target="_blank" rel="noopener"><i class="fa-solid fa-ruler-combined"></i> SI Brochure</a>
                     <a href="https://manual.gromacs.org/current/reference-manual/definitions.html" target="_blank" rel="noopener"><i class="fa-solid fa-atom"></i> GROMACS units</a>
                 </div>
-                <p class="stk-credit">Conversion factors are the 2018 CODATA / exact SI (2019) values. All computation runs entirely in your browser, nothing you type leaves your device.</p>
-            </div>
+        </div>
         </section>
 
         <!-- ================= FAQ ================= -->
@@ -295,12 +290,12 @@
             <div class="stk-wrap" style="max-width:52rem;">
                 <h2 class="stk-h2">Frequently asked questions</h2>
                 <div style="margin-top:1rem;">
-                    <details class="stk-faq"><summary>Which calorie does the kcal/mol use?</summary><div>The thermochemical calorie, 1&nbsp;cal&nbsp;=&nbsp;4.184&nbsp;J exactly. This is the definition used by the AMBER and CHARMM force fields, so energies convert consistently with those programs. It is <em>not</em> the 15&deg;C calorie (4.1855&nbsp;J) or the international-table calorie (4.1868&nbsp;J).</div></details>
-                    <details class="stk-faq"><summary>Why is the Hartree the base unit for energy?</summary><div>Because it is the natural unit that quantum-chemistry codes report, and its SI value is one of the most precisely known conversions (fixed through the Rydberg constant, E<sub>h</sub>&nbsp;=&nbsp;2R<sub>&infin;</sub>hc). Anchoring on it keeps the whole energy matrix internally consistent to the full CODATA precision.</div></details>
-                    <details class="stk-faq"><summary>Why does the wavelength field behave differently in Spectroscopy?</summary><div>Wavenumber, frequency and photon energy are all directly proportional to each other, but wavelength is their reciprocal (&lambda;&nbsp;=&nbsp;1/&nu;&#771;). The tool normalises everything to a base wavenumber and inverts for wavelength, so typing a longer wavelength gives a smaller wavenumber, frequency and energy, and typing into any of those gives the wavelength back. A wavelength of zero has no wavenumber, so the other fields stay empty.</div></details>
-                    <details class="stk-faq"><summary>Why can't temperature use a single multiplication factor?</summary><div>Celsius and Fahrenheit are offset (affine) scales, not ratio scales, 0&nbsp;&deg;C is not zero energy. The converter therefore routes temperature through kelvin with explicit T&nbsp;=&nbsp;K&nbsp;&minus;&nbsp;273.15 and T&nbsp;=&nbsp;(K&minus;273.15)&times;9/5&plus;32 formulas. The k<sub>B</sub>T rows convert the thermal energy at that temperature.</div></details>
+                    
+                    
+                    
+                    
                     <details class="stk-faq"><summary>How precise are these numbers?</summary><div>Each factor is computed in double precision from the exact SI (2019) constants and the 2018 CODATA recommended values of the Bohr radius and the Hartree energy; none is typed in rounded, so the tables agree with each other to the last digit shown. Since the 2019 redefinition, c, h, e, k<sub>B</sub> and N<sub>A</sub> are exact, so any conversion depending only on those (e.g. eV&harr;J, charge, bar&harr;Pa) is exact; those depending on measured constants (Bohr radius, Hartree) inherit CODATA's relative uncertainty of order 10<sup>-10</sup>.</div></details>
-                    <details class="stk-faq"><summary>Is a.u. of polarizability the same as the &Aring;<sup>3</sup> I see in tables?</summary><div>Not numerically. Molecular polarizabilities are usually tabulated as a <em>volume</em> in &Aring;<sup>3</sup> (Gaussian-CGS convention), whereas QM codes print the atomic-unit value. The conversion is &alpha;[&Aring;<sup>3</sup>]&nbsp;=&nbsp;&alpha;[a.u.]&times;0.148185. Both are provided so you can move between a calculation and a reference table.</div></details>
+                    
                     <details class="stk-faq"><summary>Is my data sent anywhere?</summary><div>No. Every calculation runs locally in your browser using JavaScript. Nothing you enter is transmitted or stored.</div></details>
                 </div>
                 <p class="stk-credit">Built for reproducible computational chemistry &amp; physics workflows.</p>
@@ -345,14 +340,6 @@
                         <li><a href="bibtex-deduplicator.html">BibTeX Deduplicator</a></li>
                         <li><a href="bibtex-sanitizer.html">BibTeX Sanitizer</a></li>
                         <li><a href="journal-abbreviator.html">Journal Abbreviator</a></li>
-                    </ul>
-                </div>
-                <div>
-                    <h4><i class="fa-solid fa-headphones text-brand-500 dark:text-brand-400 text-xs"></i> Focus &amp; Flow</h4>
-                    <ul>
-                        <li><a href="pomodoro.html">Ambient Pomodoro</a></li>
-                        <li><a href="decision.html">Decision Matrix</a></li>
-                        <li><a href="sandbox.html">Kinetic Sandbox</a></li>
                     </ul>
                 </div>
             </div>

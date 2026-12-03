@@ -64,7 +64,6 @@
                     <a href="index.html#data-tools" class="stk-navlink" data-stk-cat="data">Data</a>
                     <a href="index.html#comp-tools" class="stk-navlink" data-stk-cat="comp">Compute</a>
                     <a href="index.html#pub-tools" class="stk-navlink" data-stk-cat="pub">Writing</a>
-                    <a href="index.html#focus-tools" class="stk-navlink" data-stk-cat="focus">Focus</a>
                     <button type="button" class="stk-find" data-stk-find aria-haspopup="dialog" aria-label="Find a tool">
                         <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><span class="hidden lg:inline">Find a tool</span><kbd class="hidden lg:inline" data-stk-find-kbd>Ctrl K</kbd>
                     </button>
@@ -92,7 +91,6 @@
                 <a href="index.html#data-tools" class="stk-navlink block py-3 px-4 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800" data-stk-cat="data">Data</a>
                 <a href="index.html#comp-tools" class="stk-navlink block py-3 px-4 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800" data-stk-cat="comp">Compute</a>
                 <a href="index.html#pub-tools" class="stk-navlink block py-3 px-4 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800" data-stk-cat="pub">Writing</a>
-                <a href="index.html#focus-tools" class="stk-navlink block py-3 px-4 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800" data-stk-cat="focus">Focus</a>
                 <div class="pt-3 mt-2 border-t border-slate-100 dark:border-slate-800">
                     <button type="button" class="w-full flex items-center justify-center gap-2 bg-brand-600 hover:bg-brand-700 text-white py-3 rounded-xl shadow-md transition-colors" data-stk-find aria-haspopup="dialog">
                         <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i> Find a tool
@@ -298,36 +296,6 @@
                 </div>
             </section>
 
-            <section id="focus-tools" class="hm-sec" data-category="focus" aria-labelledby="focus-tools-h">
-                <div class="hm-sec-head">
-                    <h2 id="focus-tools-h">Focus &amp; Flow</h2>
-                    <span class="hm-count section-count">3 tools</span>
-                </div>
-                <p class="hm-sec-blurb">Not research tools: a timer, a decision matrix and a physics toy for the breaks in between.</p>
-                <div class="hm-list is-odd">
-                    <a href="pomodoro.html" class="tool-card hm-tool">
-                        <span class="hm-ico"><i class="fa-solid fa-stopwatch" aria-hidden="true"></i></span>
-                        <div class="hm-tool-txt">
-                            <h3 class="hm-tool-name tool-title">Ambient Pomodoro</h3>
-                            <p class="hm-tool-desc tool-desc">A focus timer with adjustable ambient sounds like rain and cafe noise for deep work.</p>
-                        </div>
-                    </a>
-                    <a href="decision.html" class="tool-card hm-tool">
-                        <span class="hm-ico"><i class="fa-solid fa-code-branch" aria-hidden="true"></i></span>
-                        <div class="hm-tool-txt">
-                            <h3 class="hm-tool-name tool-title">Decision Matrix</h3>
-                            <p class="hm-tool-desc tool-desc">Weigh options against criteria in a scored matrix to rank your best choice.</p>
-                        </div>
-                    </a>
-                    <a href="sandbox.html" class="tool-card hm-tool">
-                        <span class="hm-ico"><i class="fa-solid fa-atom" aria-hidden="true"></i></span>
-                        <div class="hm-tool-txt">
-                            <h3 class="hm-tool-name tool-title">Kinetic Sandbox</h3>
-                            <p class="hm-tool-desc tool-desc">An interactive particle field that scatters from your pointer and gathers while you hold it, a calm visual break.</p>
-                        </div>
-                    </a>
-                </div>
-            </section>
 
         </div>
 
@@ -335,7 +303,7 @@
             <div class="hm-proof-in">
                 <div class="hm-proof-main">
                     <h2 id="hm-proof-h">Use the library behind the tools</h2>
-                    <p>Most tools compute with <code>stemkit-core</code>: 42 domain modules covered by 4,434 tests validated against SciPy, NumPy and statsmodels. The same functions run in Node, so an analysis explored here can be scripted, version-pinned and re-run.</p>
+                    <p>Most tools compute with <code>stemkit-core</code>: 42 domain modules covered by 4,979 tests validated against SciPy, NumPy and statsmodels. The same functions run in Node, so an analysis explored here can be scripted, version-pinned and re-run.</p>
                     <ol class="hm-setup">
                         <li>
                             <p>Install it from npm. It needs Node 22 or later and brings no other packages with it.</p>
@@ -559,14 +527,6 @@ console.log(`${removed} duplicate(s) removed, ${kept.length} kept`);</code></pre
                         <li><a href="bibtex-deduplicator.html">BibTeX Deduplicator</a></li>
                         <li><a href="bibtex-sanitizer.html">BibTeX Sanitizer</a></li>
                         <li><a href="journal-abbreviator.html">Journal Abbreviator</a></li>
-                    </ul>
-                </div>
-                <div>
-                    <h4><i class="fa-solid fa-headphones text-brand-500 dark:text-brand-400 text-xs"></i> Focus &amp; Flow</h4>
-                    <ul>
-                        <li><a href="pomodoro.html">Ambient Pomodoro</a></li>
-                        <li><a href="decision.html">Decision Matrix</a></li>
-                        <li><a href="sandbox.html">Kinetic Sandbox</a></li>
                     </ul>
                 </div>
             </div>

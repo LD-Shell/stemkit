@@ -43,7 +43,7 @@ Run the tests, from a clone:
 
 ```bash
 npm install
-npm test                        # 5081 tests in 67 suites
+npm test                        # 5060 tests in 66 suites
 node tests/smoke.mjs            # end-to-end against a real install
 ```
 
@@ -51,7 +51,7 @@ node tests/smoke.mjs            # end-to-end against a real install
 
 | Script | Does |
 |---|---|
-| `npm test` | Jest, 5081 tests |
+| `npm test` | Jest, 5060 tests |
 | `npm run test:coverage` | coverage report (see `docs/COVERAGE.md`) |
 | `npm run test:watch` | Jest, rerunning on change |
 | `./run-tests.sh` | the suite and the smoke test, with each count compared with Table 1 of the paper and with the documents that quote the total |
@@ -79,10 +79,6 @@ node tests/smoke.mjs            # end-to-end against a real install
 | Molecular simulation | XVG visualiser, structure inspector, coordinate manipulator, MD workflow generator (GROMACS, LAMMPS, PLUMED) |
 | Writing and citations | BibTeX sanitiser, BibTeX deduplicator, DOI to BibTeX, journal abbreviator (ISO 4), visual LaTeX tables, equation formatter |
 | Units | scientific converter: energy, length, time, force, pressure, dipole, charge, polarizability, spectroscopy, temperature, heat capacity |
-
-Three further pages are workflow helpers, not research tools, and are not part
-of the scholarly contribution: Pomodoro timer, decision matrix, kinetics
-sandbox.
 
 Every research tool has a narrated video tutorial, shown on the tool's page
 (the MD workflow generator has one for each engine) and collected in the

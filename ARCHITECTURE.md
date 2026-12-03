@@ -68,13 +68,10 @@ flowchart TD
 - **Core.** A page script reads the form, calls the core and writes the result
   back. What decides a number is in `src/core/`, which touches no DOM. Page
   logic that needs a test sits in a DOM-free file beside its script (the
-  `js/script-generator-*-model.js` files, the rules `js/decision.js` exports),
-  so the tests run it in Node. Seventeen of the eighteen research tools run
+  `js/script-generator-*-model.js` files), so the tests run it in Node. Seventeen of the eighteen research tools run
   core modules. The Structure Inspector still keeps its computation in
   `js/structure-inspector.js`; `js/structure-inspector-selection.js`, the
-  adapter that would let it use `selection.js`, exists and is not applied. The
-  Pomodoro timer, the Decision Matrix and the kinetics sandbox have no
-  computation to move (`docs/SETUP.md`, Conversion state).
+  adapter that would let it use `selection.js`, exists and is not applied.
 - **Files out.** Text from the core: CSV, `.mdp`, `.ndx`, PLUMED and LAMMPS
   inputs, scheduler scripts. The MD Workflow Generator packs a run kit with
   `zip.js` (stored entries, Unix permission bits kept). Figures export as PNG,
