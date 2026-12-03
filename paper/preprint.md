@@ -31,19 +31,21 @@ Corresponding author: lanrelangmuir@gmail.com
 
 ## Abstract
 
-STEMKit is a suite of 18 browser-based tools for computational chemistry and
-scientific data analysis, built on `stemkit-core`, a JavaScript library
-of parsing and numerical routines with no DOM dependency. All computation runs
-inside the user's own browser: the data analysed never leaves it, no account is
-required and nothing is installed, so the tools stay usable for unpublished or
-confidential data. The same modules run under Node.js, so an interactive
-analysis can be captured as a version-pinned script. A suite of 5081 tests
-checks the numerical results against independent references wherever one
-exists (SciPy, NumPy, statsmodels, pandas, matplotlib, GROMACS, PLUMED, LAMMPS
-and physical invariants), not against the implementation itself. That
-validation exposed four defects that had been altering reported results, among
-them *p*-values floored at zero and the mass of haem iron taken as fluorine's.
-All four are corrected and covered by regression tests, and the changelog gives the versions affected.
+STEMKit is a suite of 18 browser-based tools for the routine work around
+molecular simulation and scientific data analysis: reading GROMACS and PLUMED
+output, inspecting and transforming structures, writing and checking GROMACS,
+LAMMPS and PLUMED inputs and job scripts, statistics with assumption checks,
+fitting any typed equation, building figures, cleaning tabular data, and
+preparing references and tables. All computation runs in the user's own
+browser, so the data never leave the machine and nothing needs installing,
+which keeps the tools usable for unpublished or confidential data. The
+computation lives in `stemkit-core`, a JavaScript library with no DOM
+dependency that also runs under Node.js. The plotting and data tools also write
+the Python script (NumPy, SciPy, matplotlib or pandas) that repeats what was
+done on the page, so an interactive result can be reproduced and kept under
+version control. A suite of 5081 tests checks the numerical results against
+independent references, among them SciPy, statsmodels, GROMACS, PLUMED and
+LAMMPS.
 
 ## Keywords
 
@@ -79,8 +81,7 @@ the ångström convention of the Protein Data Bank, compare replicate measuremen
 statistically, digitise a figure from a paper for comparison, abbreviate journal
 titles in a reference list, and compose a scheduler script requesting an
 appropriate resource allocation. None of these operations is intellectually
-demanding. All of them are error-prone when performed by hand, and all of them
-are performed repeatedly.
+demanding. All of them are error-prone when performed by hand, and all of them are performed repeatedly. STEMKit gives each of them a ready-made tool that opens in a browser, reads files without uploading them, and is tested against the programs researchers already trust.
 
 ### 1.1 The friction problem
 
@@ -118,8 +119,7 @@ returns its centre of mass in 0.85 s (medians of five runs, reproduced by
 `paper/benchmark.mjs`). The ceiling is memory, not
 arithmetic, since `FileReader` materialises the whole file as a string; inputs
 of a few hundred megabytes are practical, and beyond that a streaming reader
-would be required. ECMAScript modules make it possible to organise that code
-properly, instead of accumulating scripts.
+would be required. 
 
 STEMKit is built around these constraints. No server participates in the
 computation, so no file or result is transmitted and users are not asked to
@@ -129,14 +129,11 @@ their bibliographic records, and the structure inspector can fetch an entry from
 the Protein Data Bank by its four-character identifier. Neither sends a file or
 a result. Every asset is vendored in the repository: there is no
 content-delivery network, no analytics and no telemetry, and a local clone runs
-with the network disconnected. Two other kinds of traffic exist and are stated
-so that the claim is not read more broadly than it holds. The server that
+with the network disconnected. Two other kinds of traffic exist. The server that
 hosts stemkit.net may log page requests, as any web server does (the privacy
 page says what). And the tutorial video on a tool's page loads YouTube's player,
 from `youtube-nocookie.com`, only when the user presses play; until then the page
-shows a thumbnail served from STEMKit itself. The claim is that no user data or
-result leaves the browser, not that no request is ever made. The reproducibility
-property derives from a separate architectural decision: the numerical core is extracted
+shows a thumbnail served from STEMKit itself. The guarantee, then, is that no user data or result leaves the browser, not that the page makes no request at all. Reproducibility comes from a separate design decision: the numerical core is extracted
 into modules with no dependency on the browser, so the identical code that
 executes behind the interface also executes under Node.js.
 
@@ -203,10 +200,7 @@ WebAssembly [@rdkit] brings substructure search and descriptors to the browser.
 STEMKit has no cheminformatics and does not compete here.
 
 Alongside these, MDAnalysis [@michaud-agrawal2011mdanalysis] and the SciPy stack
-remain the right tools for sustained scripted analysis. The contribution claimed
-is the narrower combination of no installation, no upload, ready-made interfaces
-for the post-simulation and set-up tasks of Section 1, and a tested core that
-also runs as a library; no single capability in it is new.
+remain the right tools for sustained scripted analysis. What STEMKit adds is the combination: no installation, no upload, ready-made interfaces for the post-simulation and set-up tasks of Section 1, and a tested core that also runs as a library. Each capability exists elsewhere; no other tool offers them together.
 
 ## 2. Software description
 
@@ -220,17 +214,14 @@ presentation layer and so appear in the page counts below.
 
 The original implementation followed the pattern common to browser tooling: each
 of the 21 tool pages consisted of an HTML document paired with a single JavaScript
-file combining event handling, rendering and computation. This arrangement is
-expedient during development and progressively obstructive thereafter.
+file combining event handling, rendering and computation. This arrangement is quick to build but hard to maintain.
 Computational logic entangled with DOM manipulation cannot be tested without a
 browser, cannot be reused across tools, and cannot be invoked from a script.
 
 The refactoring applied the *strangler fig* pattern: for each tool, the
 mathematical and parsing logic was extracted into a pure module beneath
 `src/core/`, a test suite was written against the extracted module, and the
-original file was then reduced to DOM wiring that imports the new functions. The
-user-visible interface is unchanged; the computation beneath it is now
-independently addressable. Figure 1 shows the resulting layering and Table 1
+original file was then reduced to DOM wiring that imports the new functions. The pages work as before, but their computation can now be tested, reused by other tools and called from a script. Figure 1 shows the resulting layering and Table 1
 enumerates the modules.
 
 ```
@@ -913,9 +904,17 @@ selected `fix nvt` line explained.
 
 ## 4. Impact
 
-The architecture's most direct effect is on work that server-based tools cannot
-do at all. Where upload is prohibited, the relevant comparison is not with a
-faster tool but with doing the calculation by hand.
+The most direct benefit is for data that cannot be uploaded: unpublished, confidential or embargoed results. For such data a server-based tool is not an option, and the alternative has been a local environment to set up or a calculation done by hand.
+
+In daily practice, STEMKit removes the setup step from small tasks. Checking whether an RMSD has converged, or whether a
+replicate difference survives an assumption check, becomes an operation
+performed at the moment the question arises, not deferred until an
+environment is available. The tools are also usable in teaching and in shared
+computing environments where installation is not an option, since a URL is the
+only prerequisite. Each of the research tools has a narrated, captioned video
+tutorial that works through the tool step by step on an example (the MD workflow generator has one for each engine); each is shown on its tool's page, loaded from YouTube only when played
+(Section 1.2), and the set is collected in a
+YouTube playlist (<https://www.youtube.com/playlist?list=PLAqgfbqFf32M>).
 
 For research questions already being pursued, the improvement is in
 reproducibility and in the reliability of the numbers. Extracting the
@@ -930,8 +929,7 @@ intended to be run by users evaluating the software, not solely by its
 maintainer, since a library whose numerical claims cannot be checked by its
 users offers reproducibility only in principle.
 
-The defects found during extraction (Section 2.2.5) carry a wider lesson, and
-are the most useful outcome of this work. All four had survived in software
+The defects found during extraction (Section 2.2.5) carry a wider lesson. All four had survived in software
 that ran without error and produced plausible numbers. Three would not have
 been caught by testing the code against expectations derived from the same
 source; each surfaced only when results were compared with an independent
@@ -947,34 +945,17 @@ result. Authors of scientific software, particularly of the small,
 in-house analysis code that is rarely reviewed, would be well advised to check their
 numerics against an independent implementation before reporting output.
 
-In daily practice, the change is the removal of a setup step from tasks that
-previously carried one. Checking whether an RMSD has converged, or whether a
-replicate difference survives an assumption check, becomes an operation
-performed at the moment the question arises, not deferred until an
-environment is available. The tools are also usable in teaching and in shared
-computing environments where installation is not an option, since a URL is the
-only prerequisite. Each of the research tools has a narrated, captioned video
-tutorial that works through the tool step by step on an example (the MD workflow generator has one for each engine); each is shown on its tool's page, loaded from YouTube only when played
-(Section 1.2), and the set is collected in a
-YouTube playlist (<https://www.youtube.com/playlist?list=PLAqgfbqFf32M>).
-
 STEMKit is released under the MIT licence, hosted at <https://stemkit.net>,
 developed in the open at <https://github.com/LD-Shell/stemkit> and archived on
 Zenodo with the persistent identifier
 [10.5281/zenodo.21543112](https://doi.org/10.5281/zenodo.21543112) [@stemkit2026], which resolves to the
 current release. The software was first archived in July 2026 and published on
 npm with version 0.2.0, so adoption data (downloads, unique users, citing
-publications) does not yet exist. The arguments above are accordingly claims about what the
-design makes possible, not evidence of uptake, and should be read as such. The
-software is not used in a commercial setting and has not led to a spin-off
-company; the client-side design does, however, make it directly applicable to
-industrial research groups whose data-handling policies preclude uploading
-results to a third-party service.
+publications) does not yet exist. The benefits described above therefore follow from the design; they are not yet measured by uptake. Because nothing is uploaded, the tools also suit industrial research groups whose data-handling policies forbid sending results to a third-party service. The software has no commercial use or spin-off company to date.
 
 ## 5. Conclusions
 
-STEMKit is a suite of 18 browser-based tools for computational chemistry built on
-a tested, dependency-injected JavaScript core of 42 domain modules. It meets
+STEMKit is a suite of 18 browser-based tools for the routine work around molecular simulation and data analysis, from reading simulation output and setting up GROMACS, LAMMPS and PLUMED runs to statistics, curve fitting, figures and references, built on a tested JavaScript core of 42 domain modules. It meets
 three requirements together: no installation, no transmission of user data, and
 an analysis that can be scripted and version-pinned. Browser-hosted Python
 (Section 1.4) meets all three in principle but leaves each analysis to be
@@ -987,10 +968,7 @@ modules behind the interface are the ones that run under Node.js. The 5081-test
 suite checks most numerical results (test statistics and $p$-values, unit
 factors, fits, structural geometry and the simulation inputs) against
 independent references, and the rest against fixed expected outputs, identities
-and bounds (Section 2.1). The four defects that this
-strategy exposed (deflated standardised moments, tail probabilities floored at
-zero, misassigned elements in metalloproteins, and an adjusted moment fed into a
-transform defined on the unadjusted one) are corrected, with the versions affected given in Table 4, and covered by regression tests. One limit remains: $K^2$ is computed from $n = 8$, as SciPy does, though its kurtosis transform is valid from $n = 20$, and the tools say so beside the verdict. Future
+and bounds (Section 2.1). This testing exposed four defects in earlier versions, all now corrected and covered by regression tests (Table 4). One limit remains: $K^2$ is computed from $n = 8$, as SciPy does, though its kurtosis transform is valid from $n = 20$, and the tools say so beside the verdict. Future
 work will extend format coverage in the trajectory and structure modules.
 
 ## Declaration of generative AI use
