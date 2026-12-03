@@ -151,20 +151,21 @@ toolkit for computational chemistry and scientific data analysis\par}
   leftrule=2.5pt, arc=0pt, left=12pt, right=12pt, top=9pt, bottom=9pt]
 {\sffamily\bfseries\color{stkblue}Abstract}\par\smallskip
 \setlength{\parindent}{0pt}
-Much of the work around a molecular simulation is routine: checking that a
-run has equilibrated, converting a structure between unit conventions, writing
-and checking the run's input files, comparing replicates, fitting an equation,
-drawing a figure and tidying the references. STEMKit is a suite of 18
-browser-based tools for this work. Every computation runs in the user's own
-browser, so no data leave the machine and nothing has to be installed, and the
-tools can be used on unpublished or confidential data. The computation lives in
-\texttt{stemkit-core}, a JavaScript library with no DOM dependency that also
-runs under Node.js, and the plotting and data tools write the Python script
-(NumPy, SciPy, matplotlib or pandas) that repeats what was done on the page. A
-suite of 5060 tests checks the numerical results against independent
-references, among them SciPy, statsmodels, GROMACS, PLUMED and LAMMPS. The
-tools do not build simulation systems, and files much larger than a few hundred
-megabytes would need a streaming reader that the library does not have.
+STEMKit is a suite of 18 browser-based tools for the routine work around
+molecular simulation and scientific data analysis: reading GROMACS and PLUMED
+output, inspecting and transforming structures, writing and checking GROMACS,
+LAMMPS and PLUMED inputs and job scripts, statistics with assumption checks,
+fitting any typed equation, building figures, cleaning tabular data, and
+preparing references and tables. All computation runs in the user's own
+browser, so the data never leave the machine and nothing needs installing,
+which keeps the tools usable for unpublished or confidential data. The
+computation lives in \texttt{stemkit-core}, a JavaScript library with no DOM
+dependency that also runs under Node.js. The plotting and data tools also write
+the Python script (NumPy, SciPy, matplotlib or pandas) that repeats what was
+done on the page, so an interactive result can be reproduced and kept under
+version control. A suite of 5060 tests checks the numerical results against
+independent references, among them SciPy, statsmodels, GROMACS, PLUMED and
+LAMMPS.
 
 \smallskip
 {\raggedright{\sffamily\small\bfseries\color{stkslate700}Keywords:}\enspace{\small
