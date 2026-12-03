@@ -1,8 +1,13 @@
 # STEMKit
 
 [![CI](https://github.com/LD-Shell/stemkit/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/LD-Shell/stemkit/actions/workflows/ci.yml)
+[![Tests](https://img.shields.io/badge/tests-5060%20passing-brightgreen)](https://github.com/LD-Shell/stemkit/tree/main/tests)
 [![npm](https://img.shields.io/npm/v/stemkit-core?label=npm)](https://www.npmjs.com/package/stemkit-core)
+[![Node](https://img.shields.io/badge/node-%E2%89%A522-blue)](https://github.com/LD-Shell/stemkit/blob/main/package.json)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green)](https://github.com/LD-Shell/stemkit/blob/main/LICENSE)
+[![ChemRxiv](https://img.shields.io/badge/ChemRxiv-preprint-blue)](https://doi.org/10.26434/chemrxiv.15006581/v1)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.21543112.svg)](https://doi.org/10.5281/zenodo.21543112)
+[![Site](https://img.shields.io/badge/site-stemkit.net-blue)](https://stemkit.net)
 
 Browser tools for computational chemistry, plus `stemkit-core`, the tested
 library underneath them.
