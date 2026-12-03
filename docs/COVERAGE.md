@@ -4,9 +4,9 @@
 npm run test:coverage
 ```
 
-89.5% of statements and 93.6% of lines across `src/core/`, as the paper quotes
+89.6% of statements and 93.7% of lines across `src/core/`, as the paper quotes
 them: with Python and PLUMED installed and `GMX_BIN` and `LMP_BIN` unset, which
-skips 45 tests. Without Python, 213 tests skip and the figures are 89.1% and
+skips 45 tests. Without Python, 263 tests skip and the figures are 89.2% and
 93.3%. Some suites run only when Python, PLUMED, LAMMPS or GROMACS is
 installed, so the figure moves a little between machines.
 

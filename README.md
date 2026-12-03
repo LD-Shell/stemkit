@@ -43,7 +43,7 @@ Run the tests, from a clone:
 
 ```bash
 npm install
-npm test                        # 5003 tests in 66 suites
+npm test                        # 5081 tests in 67 suites
 node tests/smoke.mjs            # end-to-end against a real install
 ```
 
@@ -51,7 +51,7 @@ node tests/smoke.mjs            # end-to-end against a real install
 
 | Script | Does |
 |---|---|
-| `npm test` | Jest, 5003 tests |
+| `npm test` | Jest, 5081 tests |
 | `npm run test:coverage` | coverage report (see `docs/COVERAGE.md`) |
 | `npm run test:watch` | Jest, rerunning on change |
 | `./run-tests.sh` | the suite and the smoke test, with each count compared with Table 1 of the paper and with the documents that quote the total |

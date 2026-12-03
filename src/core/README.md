@@ -263,9 +263,9 @@ npm test                # full suite
 npm run test:coverage   # with coverage
 ```
 
-The suite comprises 5003 tests in 66 suites: 4941 under the 42 domain modules
+The suite comprises 5081 tests in 67 suites: 4979 under the 42 domain modules
 (the tests of a page script count with the module it is built on), 5 for
-`version`, and 57 for page scripts and site checks with no module under them.
+`version`, and 97 for page scripts and site checks with no module under them.
 `src/core` also holds the aggregate export, the Node entry and the injection
 layer, which carry no domain logic. `./run-tests.sh` compares each count with
 Table 1 of the paper. Numerical results are validated against independent

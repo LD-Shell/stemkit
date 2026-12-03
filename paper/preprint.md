@@ -11,7 +11,7 @@ author:
     affiliation: Independent Researcher
     email: lanrelangmuir@gmail.com
     corresponding: true
-date: November 2026
+date: December 2026
 keywords:
   - computational chemistry
   - molecular dynamics
@@ -37,7 +37,7 @@ of parsing and numerical routines with no DOM dependency. All computation runs
 inside the user's own browser: the data analysed never leaves it, no account is
 required and nothing is installed, so the tools stay usable for unpublished or
 confidential data. The same modules run under Node.js, so an interactive
-analysis can be captured as a version-pinned script. A suite of 5003 tests
+analysis can be captured as a version-pinned script. A suite of 5081 tests
 checks the numerical results against independent references wherever one
 exists (SciPy, NumPy, statsmodels, pandas, matplotlib, GROMACS, PLUMED, LAMMPS
 and physical invariants), not against the implementation itself. That
@@ -237,7 +237,7 @@ enumerates the modules.
 ┌───────────────────────────────┐   ┌───────────────────────────────┐
 │        Browser host           │   │         Node.js host          │
 │  21 static HTML/CSS tool pages│   │  user analysis scripts        │
-│  DOM wiring only;             │   │  5003-test Jest suite;        │
+│  DOM wiring only;             │   │  5081-test Jest suite;        │
 │  FileReader input             │   │  smoke test                   │
 │  UMD bundles via <script>     │   │  UMD bundles: createRequire   │
 └───────────────┬───────────────┘   └───────────────┬───────────────┘
@@ -278,11 +278,11 @@ on it (439 in all).
 | `expression`, `nonlinear-fit`, `fit-python`, `plot-style` | Typed equations, Levenberg–Marquardt fitting, fit scripts | 459 | none |
 | `lammps-reference`, `lammps-input`, `lammps-data`, `lammps-workflow` | LAMMPS commands, input checks, data files, run inputs | 355 | none |
 | `bibtex` | Reference deduplication, sanitising | 236 | bibtex-parse-js |
+| `data-cleaning`, `data-cleaning-python` | Tabular transformation, pandas script | 200 | Papa Parse |
 | `statistics`, `statistics-figure` | Inferential and descriptive statistics | 199 | jStat |
-| `data-cleaning`, `data-cleaning-python` | Tabular transformation, pandas script | 183 | Papa Parse |
-| `figure`, `figure-python` | Figure description, matplotlib script | 167 | none |
+| `xvg-parser` | GROMACS/PLUMED trajectory data | 173 | none |
 | `structure` | Molecular geometry, PDB/GRO/XYZ, rigid transforms and their scripts | 171 | none |
-| `xvg-parser` | GROMACS/PLUMED trajectory data | 162 | none |
+| `figure`, `figure-python` | Figure description, matplotlib script | 167 | none |
 | `slurm` | SLURM job scripts, resource checks | 124 | none |
 | `plumed-analysis`, `plumed-analysis-figures` | COLVAR and HILLS analysis, free-energy surfaces | 121 | none |
 | `iso4` | ISO 4 word-level abbreviation (LTWA) | 119 | none |
@@ -290,17 +290,17 @@ on it (439 in all).
 | `units` | Physical unit conversion | 106 | none |
 | `selection` | Atom selection, spatial queries | 94 | none |
 | `curve-fitting` | Least-squares regression | 81 | regression.js |
-| `outliers`, `outliers-figure` | Anomaly detection | 78 | jStat |
+| `outliers`, `outliers-figure` | Anomaly detection | 81 | jStat |
 | `scheduler` | Scheduler directives and launchers | 74 | none |
-| `plot-builder` | Plot builder tables and figures | 62 | none |
+| `plot-builder` | Plot builder tables and figures | 69 | none |
 | `latex` | Table generation and escaping | 61 | none |
 | `digitizer` | Figure digitisation | 57 | none |
 | `pdf` | PDF export of figures | 56 | none |
 | `journals` | Whole-title journal abbreviation | 53 | none |
 | `version` | Release version and date | 5 | none |
 | `zip` | Archives of generated files | 4 | none |
-| (no module) | Page scripts and site tools with no module under them: the Decision Matrix, the method and how-to tabs, the sitemap and page checks | 57 | none |
-| **Total** | | **5003** | |
+| (no module) | Page scripts and site tools with no module under them: the Decision Matrix, the method and how-to tabs, the sitemap, page and file checks | 97 | none |
+| **Total** | | **5081** | |
 
 Four third-party libraries are vendored within the repository for the core:
 jStat for statistical distributions, Papa Parse for delimited-text parsing,
@@ -321,10 +321,10 @@ parse the bundles as ECMAScript modules.
 
 Counting differs by purpose. The core has 42 domain modules (Table 1). The
 package exports 44 namespaces, the 42 plus `version` and the injection layer
-`vendor`, which carry no domain logic. The test suite comprises 5003 tests in 66
-suites: 4941 under the 42 domain modules, 5 for `version`, and 57 for page
+`vendor`, which carry no domain logic. The test suite comprises 5081 tests in 67
+suites: 4979 under the 42 domain modules, 5 for `version`, and 97 for page
 scripts and site checks with no module under them (the last row of Table 1).
-Statement coverage of `src/core/` is 89.5% and line coverage 93.6% (with Python
+Statement coverage of `src/core/` is 89.6% and line coverage 93.7% (with Python
 and PLUMED installed, GROMACS and LAMMPS not). The suite's
 governing principle is that numerical results are checked against *independent*
 references, not against the implementation under test, since a test written from
@@ -983,7 +983,7 @@ written; STEMKit supplies ready-made interfaces instead.
 The second and third are met by construction, not by promise: computation
 occurs entirely within the browser, so no user data or result leaves it (the
 requests that do occur are listed in Section 1.2), and for 17 of the 18 tools the
-modules behind the interface are the ones that run under Node.js. The 5003-test
+modules behind the interface are the ones that run under Node.js. The 5081-test
 suite checks most numerical results (test statistics and $p$-values, unit
 factors, fits, structural geometry and the simulation inputs) against
 independent references, and the rest against fixed expected outputs, identities

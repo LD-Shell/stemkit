@@ -135,7 +135,7 @@
 %% Title block.
 \begin{flushleft}
 {\sffamily\small\color{stkslate500}Preprint \enspace\textbar\enspace
-  Software \texttt{v0.6.0} \enspace\textbar\enspace November 2026\par}
+  Software \texttt{v0.6.0} \enspace\textbar\enspace December 2026\par}
 \vspace{0.9em}
 {\sffamily\bfseries\LARGE\color{stkslate900}\raggedright STEMKit: A client-side
 toolkit for computational chemistry and scientific data analysis\par}
@@ -157,7 +157,7 @@ of parsing and numerical routines with no DOM dependency. All computation runs
 inside the user's own browser: the data analysed never leaves it, no account is
 required and nothing is installed, so the tools stay usable for unpublished or
 confidential data. The same modules run under Node.js, so an interactive
-analysis can be captured as a version-pinned script. A suite of 5003 tests
+analysis can be captured as a version-pinned script. A suite of 5081 tests
 checks the numerical results against independent references wherever one
 exists (SciPy, NumPy, statsmodels, pandas, matplotlib, GROMACS, PLUMED, LAMMPS
 and physical invariants), not against the implementation itself. That
@@ -391,7 +391,7 @@ resulting layering and Table~\ref{tab:modules} enumerates the modules.
    libraries loaded by \texttt{<script>}}};
 \node[host] (node) at ($(browser.north east)+(7mm,0)+(0.2025\textwidth+6pt,0)$) {\textbf{Node.js}\\[2pt]
   {\footnotesize\color{stkslate700}analysis scripts and CI\\
-   5003 Jest tests and a smoke test\\
+   5081 Jest tests and a smoke test\\
    libraries loaded by \texttt{createRequire}}};
 
 % The core, in the site's accent colour, with its module families.
@@ -467,11 +467,11 @@ scripts built on it (439 in all).}
 \texttt{expression}, \texttt{nonlinear-fit}, \texttt{fit-python}, \texttt{plot-style} & Typed equations, Levenberg--Marquardt fitting, fit scripts & 459 & none \\
 \texttt{lammps-reference}, \texttt{lammps-input}, \texttt{lammps-data}, \texttt{lammps-workflow} & LAMMPS commands, input checks, data files, run inputs & 355 & none \\
 \texttt{bibtex} & Reference deduplication, sanitising & 236 & bibtex-parse-js \\
+\texttt{data-cleaning}, \texttt{data-cleaning-python} & Tabular transformation, pandas script & 200 & Papa Parse \\
 \texttt{statistics}, \texttt{statistics-figure} & Inferential and descriptive statistics & 199 & jStat \\
-\texttt{data-cleaning}, \texttt{data-cleaning-python} & Tabular transformation, pandas script & 183 & Papa Parse \\
-\texttt{figure}, \texttt{figure-python} & Figure description, matplotlib script & 167 & none \\
+\texttt{xvg-parser} & GROMACS/PLUMED trajectory data & 173 & none \\
 \texttt{structure} & Molecular geometry, PDB/GRO/XYZ, rigid transforms and their scripts & 171 & none \\
-\texttt{xvg-parser} & GROMACS/PLUMED trajectory data & 162 & none \\
+\texttt{figure}, \texttt{figure-python} & Figure description, matplotlib script & 167 & none \\
 \texttt{slurm} & SLURM job scripts, resource checks & 124 & none \\
 \texttt{plumed-analysis}, \texttt{plumed-analysis-figures} & COLVAR and HILLS analysis, free-energy surfaces & 121 & none \\
 \texttt{iso4} & ISO 4 word-level abbreviation (LTWA) & 119 & none \\
@@ -479,18 +479,18 @@ scripts built on it (439 in all).}
 \texttt{units} & Physical unit conversion & 106 & none \\
 \texttt{selection} & Atom selection, spatial queries & 94 & none \\
 \texttt{curve-fitting} & Least-squares regression & 81 & regression.js \\
-\texttt{outliers}, \texttt{outliers-figure} & Anomaly detection & 78 & jStat \\
+\texttt{outliers}, \texttt{outliers-figure} & Anomaly detection & 81 & jStat \\
 \texttt{scheduler} & Scheduler directives and launchers & 74 & none \\
-\texttt{plot-builder} & Plot builder tables and figures & 62 & none \\
+\texttt{plot-builder} & Plot builder tables and figures & 69 & none \\
 \texttt{latex} & Table generation and escaping & 61 & none \\
 \texttt{digitizer} & Figure digitisation & 57 & none \\
 \texttt{pdf} & PDF export of figures & 56 & none \\
 \texttt{journals} & Whole-title journal abbreviation & 53 & none \\
 \texttt{version} & Release version and date & 5 & none \\
 \texttt{zip} & Archives of generated files & 4 & none \\
-(no module) & Page scripts and site tools with no module under them: the Decision Matrix, the method and how-to tabs, the sitemap and page checks & 57 & none \\
+(no module) & Page scripts and site tools with no module under them: the Decision Matrix, the method and how-to tabs, the sitemap, page and file checks & 97 & none \\
 \midrule
-\textbf{Total} & & \textbf{5003} & \\
+\textbf{Total} & & \textbf{5081} & \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -515,10 +515,10 @@ as ECMAScript modules.
 Counting differs by purpose. The core has 42 domain modules
 (Table~\ref{tab:modules}). The package exports 44 namespaces, the 42 plus
 \texttt{version} and the injection layer \texttt{vendor}, which carry no domain
-logic. The test suite comprises 5003 tests in 66 suites: 4941 under the 42 domain
-modules, 5 for \texttt{version}, and 57 for page scripts and site checks with no
+logic. The test suite comprises 5081 tests in 67 suites: 4979 under the 42 domain
+modules, 5 for \texttt{version}, and 97 for page scripts and site checks with no
 module under them (the last row of Table~\ref{tab:modules}). Statement coverage
-of \texttt{src/core/} is 89.5\% and line coverage 93.6\% (with Python and PLUMED
+of \texttt{src/core/} is 89.6\% and line coverage 93.7\% (with Python and PLUMED
 installed, GROMACS and LAMMPS not). The suite's governing
 principle is that numerical results are checked against \emph{independent}
 references, not against the implementation under test, since a test written from
@@ -1256,7 +1256,7 @@ The second and third are met by construction, not by promise: computation occurs
 entirely within the browser, so no user data or result leaves it (the requests
 that do occur are listed in Section~\ref{sec:clientside}), and for 17 of the 18
 tools the modules behind the interface are the ones that run under Node.js. The
-5003-test suite checks most numerical results (test statistics and $p$-values,
+5081-test suite checks most numerical results (test statistics and $p$-values,
 unit factors, fits, structural geometry and the simulation inputs) against
 independent references, and the rest against fixed expected outputs, identities
 and bounds (Section~\ref{sec:architecture}).
