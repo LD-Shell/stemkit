@@ -43,7 +43,7 @@ computation lives in `stemkit-core`, a JavaScript library with no DOM
 dependency that also runs under Node.js. The plotting and data tools also write
 the Python script (NumPy, SciPy, matplotlib or pandas) that repeats what was
 done on the page, so an interactive result can be reproduced and kept under
-version control. A suite of 5081 tests checks the numerical results against
+version control. A suite of 5060 tests checks the numerical results against
 independent references, among them SciPy, statsmodels, GROMACS, PLUMED and
 LAMMPS.
 
@@ -204,16 +204,11 @@ remain the right tools for sustained scripted analysis. What STEMKit adds is the
 
 ## 2. Software description
 
-The 18 research tools are the subject of this paper. Three further browser
-utilities (a Pomodoro timer, a decision matrix and a kinetics sandbox) are
-distributed from the same repository as general workflow aids; they are not part
-of the scholarly contribution and are not described here, though they share the
-presentation layer and so appear in the page counts below.
+The 18 research tools are the subject of this paper.
 
 ### 2.1 Software architecture
 
-The original implementation followed the pattern common to browser tooling: each
-of the 21 tool pages consisted of an HTML document paired with a single JavaScript
+The original implementation followed the pattern common to browser tooling: each tool page consisted of an HTML document paired with a single JavaScript
 file combining event handling, rendering and computation. This arrangement is quick to build but hard to maintain.
 Computational logic entangled with DOM manipulation cannot be tested without a
 browser, cannot be reused across tools, and cannot be invoked from a script.
@@ -227,8 +222,8 @@ enumerates the modules.
 ```
 ┌───────────────────────────────┐   ┌───────────────────────────────┐
 │        Browser host           │   │         Node.js host          │
-│  21 static HTML/CSS tool pages│   │  user analysis scripts        │
-│  DOM wiring only;             │   │  5081-test Jest suite;        │
+│  18 static HTML/CSS tool pages│   │  user analysis scripts        │
+│  DOM wiring only;             │   │  5060-test Jest suite;        │
 │  FileReader input             │   │  smoke test                   │
 │  UMD bundles via <script>     │   │  UMD bundles: createRequire   │
 └───────────────┬───────────────┘   └───────────────┬───────────────┘
@@ -290,8 +285,8 @@ on it (439 in all).
 | `journals` | Whole-title journal abbreviation | 53 | none |
 | `version` | Release version and date | 5 | none |
 | `zip` | Archives of generated files | 4 | none |
-| (no module) | Page scripts and site tools with no module under them: the Decision Matrix, the method and how-to tabs, the sitemap, page and file checks | 97 | none |
-| **Total** | | **5081** | |
+| (no module) | Page scripts and site tools with no module under them: the method and how-to tabs, the sitemap, page and file checks | 76 | none |
+| **Total** | | **5060** | |
 
 Four third-party libraries are vendored within the repository for the core:
 jStat for statistical distributions, Papa Parse for delimited-text parsing,
@@ -312,8 +307,8 @@ parse the bundles as ECMAScript modules.
 
 Counting differs by purpose. The core has 42 domain modules (Table 1). The
 package exports 44 namespaces, the 42 plus `version` and the injection layer
-`vendor`, which carry no domain logic. The test suite comprises 5081 tests in 67
-suites: 4979 under the 42 domain modules, 5 for `version`, and 97 for page
+`vendor`, which carry no domain logic. The test suite comprises 5060 tests in 66
+suites: 4979 under the 42 domain modules, 5 for `version`, and 76 for page
 scripts and site checks with no module under them (the last row of Table 1).
 Statement coverage of `src/core/` is 89.6% and line coverage 93.7% (with Python
 and PLUMED installed, GROMACS and LAMMPS not). The suite's
@@ -358,9 +353,7 @@ that fails to load.
 Table 2 maps each tool to the modules it calls; the subsections below describe
 the numerics grouped by domain.
 
-**Table 2.** The 18 research tools and the core modules behind them. Three
-further pages (Pomodoro timer, decision matrix, kinetics sandbox) are workflow
-aids and are excluded. The plotting tools also share one plot area, built on
+**Table 2.** The 18 research tools and the core modules behind them. The plotting tools also share one plot area, built on
 `figure`, `figure-python`, `plot-style` and `pdf`.
 
 | Tool | Module(s) | Purpose |
@@ -964,7 +957,7 @@ written; STEMKit supplies ready-made interfaces instead.
 The second and third are met by construction, not by promise: computation
 occurs entirely within the browser, so no user data or result leaves it (the
 requests that do occur are listed in Section 1.2), and for 17 of the 18 tools the
-modules behind the interface are the ones that run under Node.js. The 5081-test
+modules behind the interface are the ones that run under Node.js. The 5060-test
 suite checks most numerical results (test statistics and $p$-values, unit
 factors, fits, structural geometry and the simulation inputs) against
 independent references, and the rest against fixed expected outputs, identities

@@ -103,7 +103,7 @@ the programs themselves:
 
 Reference data are generated from the programs' own sources rather than typed
 by hand: the GROMACS option tables, the PLUMED keyword tables and the LAMMPS
-command reference. The 5081 tests run in continuous integration on two
+command reference. The 5060 tests run in continuous integration on two
 Node.js versions and with Python installed, so the scripts are checked too. A
 Content-Security-Policy on every page lets the browser itself refuse any
 request except those that users trigger: a DOI lookup, a Protein Data Bank
